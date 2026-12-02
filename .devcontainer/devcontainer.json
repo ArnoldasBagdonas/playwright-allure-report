@@ -1,0 +1,43 @@
+{
+  "name": "EDGE Router End-to-End testing",
+  "remoteUser": "qa",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff"
+      ]
+    }
+  },
+  "dockerComposeFile": [
+    "compose.yaml",
+    "compose.local.yaml"
+  ],
+  "service": "qa",
+  "workspaceFolder": "/workspaces/playwright-allure-report",
+  "shutdownAction": "stopCompose",
+  "initializeCommand": [
+    "sh",
+    "-c",
+    "test -e .devcontainer/compose.local.yaml || (umask 077 && printf \"services: {}\\n\" > .devcontainer/compose.local.yaml)"
+  ],
+  "remoteEnv": {
+    "EDGE_QA_HOST_WORKSPACE": "${localWorkspaceFolder}",
+    "ROUTER_BROWSER": "live",
+    "DISPLAY": ":93",
+    "XAUTHORITY": "/home/qa/.router-viewer/Xauthority"
+  },
+  "postStartCommand": [
+    "make",
+    "-C",
+    "${containerWorkspaceFolder}",
+    "viewer"
+  ],
+  "portsAttributes": {
+    "6080-6089": {
+      "label": "EDGE Router local viewer",
+      "onAutoForward": "ignore"
+    }
+  }
+}

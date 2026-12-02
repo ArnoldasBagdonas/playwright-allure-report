@@ -1,0 +1,99 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/QA-Automation
+configfile: pytest.ini
+plugins: allure-pytest-2.15.3
+collecting ... collected 16 items
+
+router_tests/test_00_bench.py::test_commissioned_service_path[management] 
+-------------------------------- live log call ---------------------------------
+INFO     harness.bench:bench.py:60 1. Identify the router and its management and wireless links — The signed-in router matches the commissioned release and the hotspot sees its wireless WAN station.
+FAILED                                                                   [  6%]
+router_tests/test_00_bench.py::test_commissioned_service_path[physical] SKIPPED [ 12%]
+router_tests/test_01_factory_defaults.py::test_restore_factory_defaults SKIPPED [ 18%]
+router_tests/test_02_ethernet_lan.py::test_ethernet_lan_routes_through_wifi SKIPPED [ 25%]
+router_tests/test_03_cable_failover.py::test_cable_failover_and_return SKIPPED [ 31%]
+router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[management] 
+-------------------------------- live log call ---------------------------------
+INFO     harness.bench:bench.py:60 1. Edit the uplink priorities and leave the draft open — The editor prefers Wi-Fi while the running priorities still prefer Ethernet.
+INFO     harness.bench:bench.py:60 2. Discard the edit and read the restored priorities — Both priorities return to their saved values and the trial and draft controls disappear.
+INFO     harness.bench:bench.py:60 3. Inspect the connection and router observations spanning the edit and discard — Uptime stays continuous. In physical scope, sampled requests use the same Ethernet connection.
+PASSED                                                                   [ 37%]
+router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[physical] SKIPPED [ 43%]
+router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[management] 
+-------------------------------- live log call ---------------------------------
+INFO     harness.bench:bench.py:60 1. Read the initial uplink preference — Ethernet is connected and has the preferred metric.
+INFO     harness.bench:bench.py:60 2. Prefer Wi-Fi and save the trial settings — Wi-Fi is preferred during the new settings trial.
+INFO     harness.bench:bench.py:60 3. Inspect the active wireless preference while Ethernet remains available — Ethernet stays connected. In physical scope, the receiver sees the Wi-Fi WAN source.
+INFO     harness.bench:bench.py:60 4. Revert the trial before its deadline and use Ethernet again — Explicit revert restarts the router before expiry and restores the Ethernet preference.
+PASSED                                                                   [ 50%]
+router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[physical] SKIPPED [ 56%]
+router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[management] 
+-------------------------------- live log call ---------------------------------
+INFO     harness.bench:bench.py:60 1. Try a different DNS destination and observe it during the trial — The router publishes the trial DNS address and asks for confirmation.
+INFO     harness.bench:bench.py:60 2. Close the browser and observe the device deadline independently — With the browser closed, the device reaches its own deadline, reboots and returns to idle.
+INFO     test_06_timeout_rollback:test_06_timeout_rollback.py:80 Browser closed. Watching the router over Ethernet until rollback (about 558 seconds remaining).
+INFO     harness.bench:bench.py:60 3. Sign in again and use the original destination after automatic rollback — A fresh session shows the original DNS address. In physical scope, the client reaches it.
+PASSED                                                                   [ 62%]
+router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[physical] SKIPPED [ 68%]
+router_tests/test_07_confirmed_dns_handover.py::test_next_administrator_sees_confirmed_dns_address[management] 
+-------------------------------- live log call ---------------------------------
+INFO     harness.bench:bench.py:60 1. Move the service and read the published DNS record during its trial — The published DNS address changes only after Save and reboot.
+INFO     harness.bench:bench.py:60 2. Keep the new settings and restart the router independently — The device confirms persistent storage and returns to idle after the independent restart.
+INFO     harness.bench:bench.py:60 3. Sign in as the next administrator and read the published service address — The next administrator sees the intended new address in the published DNS table.
+INFO     test_07_confirmed_dns_handover:test_07_confirmed_dns_handover.py:105 qa-service.home.arpa — expected 10.42.73.1, observed 10.42.73.1
+PASSED                                                                   [ 75%]
+router_tests/test_07_confirmed_dns_handover.py::test_next_administrator_sees_confirmed_dns_address[physical] SKIPPED [ 81%]
+router_tests/test_08_dns_trial.py::test_discard_then_revert_a_dns_destination[management] 
+-------------------------------- live log call ---------------------------------
+INFO     harness.bench:bench.py:60 1. Preview the alternative DNS address and discard the draft — The editor returns to the original address and every observation during the edit still identifies it.
+INFO     harness.bench:bench.py:60 2. Save the alternative destination and reconnect during its trial — The router reboots into a timed trial and publishes the alternative service address.
+INFO     harness.bench:bench.py:60 3. Revert the trial and sign in again to the original service — The router restarts before the trial deadline and publishes the original address with no pending decision.
+PASSED                                                                   [ 87%]
+router_tests/test_08_dns_trial.py::test_discard_then_revert_a_dns_destination[physical] SKIPPED [ 93%]
+router_tests/examples/test_missed_dns_confirmation.py::test_persistence_check_detects_missed_dns_confirmation[management] 
+-------------------------------- live log call ---------------------------------
+INFO     harness.bench:bench.py:60 1. Move the service and read the published DNS record during its trial — The published DNS address changes only after Save and reboot.
+INFO     harness.bench:bench.py:60 2. Leave the confirmation unanswered and observe automatic rollback — The unanswered trial expires and the device reboots without an administrator action.
+INFO     test_missed_dns_confirmation:test_missed_dns_confirmation.py:58 Browser closed. Watching the router over Ethernet until rollback (about 560 seconds remaining).
+INFO     harness.bench:bench.py:60 3. Sign in as the next administrator and read the published service address — The persistence check expects the new address. The deliberate omission leaves the old address visible.
+INFO     test_missed_dns_confirmation:test_missed_dns_confirmation.py:89 qa-service.home.arpa — expected 10.42.73.1, observed 192.168.50.248
+FAILED                                                                   [100%]
+
+=================================== FAILURES ===================================
+__________________ test_commissioned_service_path[management] __________________
+router_tests/test_00_bench.py:41: in test_commissioned_service_path
+    assert interfaces[link]["connected"], f"{link} is disconnected"
+E   AssertionError: client is disconnected
+E   assert False
+------------------------------ Captured log call -------------------------------
+INFO     harness.bench:bench.py:60 1. Identify the router and its management and wireless links — The signed-in router matches the commissioned release and the hotspot sees its wireless WAN station.
+______ test_persistence_check_detects_missed_dns_confirmation[management] ______
+router_tests/examples/test_missed_dns_confirmation.py:92: in test_persistence_check_detects_missed_dns_confirmation
+    assert published_address == new_address, f"Missed confirmation demonstration — {observation}"
+E   AssertionError: Missed confirmation demonstration — qa-service.home.arpa — expected 10.42.73.1, observed 192.168.50.248
+E   assert '192.168.50.248' == '10.42.73.1'
+E     
+E     - 10.42.73.1
+E     + 192.168.50.248
+------------------------------ Captured log call -------------------------------
+INFO     harness.bench:bench.py:60 1. Move the service and read the published DNS record during its trial — The published DNS address changes only after Save and reboot.
+INFO     harness.bench:bench.py:60 2. Leave the confirmation unanswered and observe automatic rollback — The unanswered trial expires and the device reboots without an administrator action.
+INFO     test_missed_dns_confirmation:test_missed_dns_confirmation.py:58 Browser closed. Watching the router over Ethernet until rollback (about 560 seconds remaining).
+INFO     harness.bench:bench.py:60 3. Sign in as the next administrator and read the published service address — The persistence check expects the new address. The deliberate omission leaves the old address visible.
+INFO     test_missed_dns_confirmation:test_missed_dns_confirmation.py:89 qa-service.home.arpa — expected 10.42.73.1, observed 192.168.50.248
+---- generated xml file: /workspaces/QA-Automation/results/latest/junit.xml ----
+=========================== short test summary info ============================
+SKIPPED [1] router_tests/test_00_bench.py:9: Bench unavailable — physical access-point client
+SKIPPED [1] router_tests/test_01_factory_defaults.py:8: Bench unavailable — factory management path, backup, flash and restore equipment
+SKIPPED [1] router_tests/test_02_ethernet_lan.py:9: Bench unavailable — isolated Ethernet LAN, DHCP client and independent recovery path
+SKIPPED [1] router_tests/test_03_cable_failover.py:9: Bench unavailable — independent cable actuator and observation path
+SKIPPED [1] router_tests/test_04_active_connection.py:11: Bench unavailable — AP client and routed receiver
+SKIPPED [1] router_tests/test_05_wireless_trial.py:9: Bench unavailable — AP client and routed receiver
+SKIPPED [1] router_tests/test_06_timeout_rollback.py:11: Bench unavailable — physical access-point client
+SKIPPED [1] router_tests/test_07_confirmed_dns_handover.py:10: Bench unavailable — physical access-point client
+SKIPPED [1] router_tests/test_08_dns_trial.py:10: Bench unavailable — physical access-point client
+FAILED router_tests/test_00_bench.py::test_commissioned_service_path[management]
+FAILED router_tests/examples/test_missed_dns_confirmation.py::test_persistence_check_detects_missed_dns_confirmation[management]
+============= 2 failed, 5 passed, 9 skipped in 2892.62s (0:48:12) ==============

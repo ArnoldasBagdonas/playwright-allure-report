@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edge router test report</title><style>
+:root{color-scheme:light;--ink:#142728;--muted:#526664;--line:#ccd9d5;--green:#16654d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f1f5f3;font:16px/1.5 Inter,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:auto;padding:44px 24px 70px}h1,h2,p,dl,dd,figure{margin:0}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;line-height:1.1;margin-bottom:25px}
+h2{font-size:25px;letter-spacing:-.035em}dt,.duration,.timeline time,figcaption{font-size:13px;color:var(--muted)}
+.totals,.measurements{display:flex;flex-wrap:wrap;gap:16px 32px}.totals{padding:19px 24px;background:#183c38;color:white;border-radius:12px}
+.totals div{min-width:80px;flex:1}.totals dt{color:#c6dcd5}.totals dd{font-size:29px;font-weight:650;font-variant-numeric:tabular-nums}
+.run{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:12px;background:white}
+header,.case>summary{display:flex;align-items:center;gap:12px}header{justify-content:space-between}
+.badge{display:inline-block;border-radius:5px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap;color:#354955;background:#e7edf0}
+.passed{color:#145840;background:#dcf2e6}.error,.failed{color:#872c23;background:#ffe4db}.blocked,.incomplete{color:#70460d;background:#fff0c9}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:18px 0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.facts dd{font-size:14px;overflow-wrap:anywhere}.case{border-bottom:1px solid var(--line)}.case:last-child{border-bottom:0}
+summary{cursor:pointer}summary:focus-visible{outline:3px solid #368e76;outline-offset:2px}.case>summary{padding:14px 0}
+.case>summary:before{content:"▸";color:var(--muted)}.case[open]>summary:before{content:"▾"}.name{font-weight:600;flex:1;overflow-wrap:anywhere}
+.duration{font-variant-numeric:tabular-nums}.casebody{padding:0 0 18px 22px}.casebody>p,.missing{color:var(--muted);font-size:14px}
+.measurements{padding:12px 16px;background:#eff7f3;border-radius:8px;margin:6px 0 14px}.measurements dd{font-size:24px;color:var(--green);font-weight:650}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0}
+figure{min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fafcfb}figcaption{margin-bottom:8px}
+img{display:block;max-width:100%;height:auto}.timeline{font-size:14px;margin-top:12px}.timeline ol{margin:10px 0 0;padding:0;list-style:none}
+.timeline li{display:flex;gap:12px;border-left:2px solid var(--line);padding:3px 12px;overflow-wrap:anywhere}.timeline time{min-width:82px;font-variant-numeric:tabular-nums}
+.diagnostic{white-space:pre-wrap;overflow-wrap:anywhere}.run>p{margin:12px 0}
+@media(max-width:600px){main{padding:24px 12px}.run{padding:16px}.facts{grid-template-columns:1fr}.totals{gap:10px}.totals div{min-width:64px}.casebody{padding-left:0}.duration{font-size:11px}}
+@media print{main{max-width:none;padding:0}.run{break-inside:auto}.case,figure{break-inside:avoid}}
+
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--green);font-size:14px}
+.units{padding-top:14px}.units>summary{font-weight:600}.zoom{border:0;padding:0;background:transparent;cursor:zoom-in;max-width:100%}
+dialog{padding:14px;border:1px solid var(--line);border-radius:10px;max-width:94vw}dialog::backdrop{background:#0a211ecc}
+dialog img{max-width:88vw;max-height:78vh;object-fit:contain}dialog button{float:right;margin-bottom:8px;padding:4px 12px}
+.environment{margin:0 0 14px;font-size:14px}.environment>summary{color:var(--green);font-weight:600}</style></head><body><main><h1>Edge router test report</h1><dl class="totals"><div><dt>Runs</dt><dd>1</dd></div><div><dt>Passed</dt><dd>0</dd></div><div><dt>Failed / error</dt><dd>0</dd></div><div><dt>Blocked</dt><dd>1</dd></div><div><dt>Skipped</dt><dd>0</dd></div></dl><section id="run-1" class="run"><header><h2>Physical run</h2><span class="badge blocked">Blocked</span></header><dl class="facts"><div><dt>Started (UTC)</dt><dd>2026-11-30 05:46:01</dd></div><div><dt>Test revision</dt><dd>d834cee1a60c832d770c59faba90ec5289556882</dd></div><div><dt>Duration</dt><dd>0 min 11 s</dd></div><div><dt>Firmware</dt><dd>Bank A · a37878516b4b10817af707156b496c386f9fa3ba-dirty</dd></div><div><dt>AP client</dt><dd>No physical AP client adapter configured</dd></div><div><dt>Settings restoration</dt><dd>Preflight stopped before the scenarios</dd></div></dl><details class="environment"><summary>Bench evidence</summary><dl class="facts"><div><dt>Management path</dt><dd>ethernet</dd></div><div><dt>Browser trust</dt><dd>verified leaf key</dd></div><div><dt>Host hotspot</dt><dd>Associated station matched the router Wi-Fi WAN</dd></div><div><dt>HTTPS responders checked from runner</dt><dd>A, B</dd></div><div><dt>Component evidence</dt><dd>0 captures recorded · 1 unavailable</dd></div></dl></details><details class="case" open><summary><span class="name">Bench preflight</span><span class="duration">11.1 s</span><span class="badge blocked">Blocked</span></summary><div class="casebody"><p class="diagnostic">No physical AP client adapter configured</p><div class="gallery"><p class="missing">Setup failure · DNS record · Browser closed</p></div></div></details></section></main>
+<dialog aria-label="Component screenshot"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script>
+const viewer=document.querySelector("dialog"), large=viewer.querySelector("img");
+document.addEventListener("click", event => {
+  const button=event.target.closest(".zoom");
+  if(button){ const image=button.querySelector("img"); large.src=image.src; large.alt=image.alt; viewer.showModal(); }
+});
+</script>
+</body></html>

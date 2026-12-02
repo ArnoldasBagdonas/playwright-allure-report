@@ -1,0 +1,82 @@
+[
+  {
+    "uptime_seconds": 146,
+    "state": "idle",
+    "transaction_id": 3964145250,
+    "confirm_remaining": 0,
+    "boot_low": 107157.18756857,
+    "boot_high": 107160.442789584,
+    "boot": 107158.815179077,
+    "when": 107306.442791464
+  },
+  {
+    "uptime_seconds": 149,
+    "state": "idle",
+    "transaction_id": 3964145250,
+    "confirm_remaining": 0,
+    "boot_low": 107158.44305743,
+    "boot_high": 107160.469734264,
+    "boot": 107159.456395847,
+    "when": 107309.469736394
+  },
+  {
+    "uptime_seconds": 152,
+    "state": "idle",
+    "transaction_id": 3964145250,
+    "confirm_remaining": 0,
+    "boot_low": 107158.469984879,
+    "boot_high": 107160.158900686,
+    "boot": 107159.3144427825,
+    "when": 107312.158902226
+  },
+  {
+    "uptime_seconds": 155,
+    "state": "idle",
+    "transaction_id": 3964145250,
+    "confirm_remaining": 0,
+    "boot_low": 107158.159167422,
+    "boot_high": 107159.84973095,
+    "boot": 107159.004449186,
+    "when": 107314.849733
+  },
+  {
+    "uptime_seconds": 158,
+    "state": "idle",
+    "transaction_id": 3964145250,
+    "confirm_remaining": 0,
+    "boot_low": 107157.850046276,
+    "boot_high": 107160.101682579,
+    "boot": 107158.9758644275,
+    "when": 107318.101684359
+  },
+  {
+    "uptime_seconds": 161,
+    "state": "idle",
+    "transaction_id": 3964145250,
+    "confirm_remaining": 0,
+    "boot_low": 107158.101944125,
+    "boot_high": 107160.069878348,
+    "boot": 107159.0859112365,
+    "when": 107321.069880448
+  },
+  {
+    "uptime_seconds": 164,
+    "state": "idle",
+    "transaction_id": 3964145250,
+    "confirm_remaining": 0,
+    "boot_low": 107158.070159414,
+    "boot_high": 107159.934805277,
+    "boot": 107159.0024823455,
+    "when": 107323.934807707
+  },
+  {
+    "uptime_seconds": 166,
+    "state": "idle",
+    "transaction_id": 3964145250,
+    "confirm_remaining": 0,
+    "boot_low": 107158.935054913,
+    "boot_high": 107160.700383592,
+    "boot": 107159.8177192525,
+    "when": 107326.700385402
+  }
+]

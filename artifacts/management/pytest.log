@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.7.0 -- /tmp/edge-qa-env/bin/python
+cachedir: .pytest_cache
+rootdir: /home/john/Projects/QA-Automation
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 9 items
+
+tests/test_01_bench.py::test_bench PASSED                                [ 11%]
+tests/test_02_discard.py::test_edit_and_discard PASSED                   [ 22%]
+tests/test_03_confirm.py::test_save_and_confirm PASSED                   [ 33%]
+tests/test_04_revert.py::test_save_and_revert PASSED                     [ 44%]
+tests/test_05_walkaway.py::test_save_and_walk_away PASSED                [ 55%]
+tests/unit/test_client_route.py::test_peer_refuses_an_unproven_path[bssid-not associated] PASSED [ 66%]
+tests/unit/test_client_route.py::test_peer_refuses_an_unproven_path[dns_route-another network interface] PASSED [ 77%]
+tests/unit/test_client_route.py::test_peer_refuses_an_unproven_path[https_route-does not use the router AP gateway] PASSED [ 88%]
+tests/unit/test_client_route.py::test_peer_refuses_an_unproven_path[answer-outside bench endpoints] PASSED [100%]
+
+- generated xml file: /home/john/Projects/QA-Automation/artifacts/management/junit.xml -
+======================== 9 passed in 1250.89s (0:20:50) ========================

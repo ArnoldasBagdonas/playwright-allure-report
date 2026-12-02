@@ -1,0 +1,12 @@
+{
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": [
+    "router_tests",
+    "harness_tests"
+  ],
+  "files.exclude": {
+    "artifacts": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  }
+}

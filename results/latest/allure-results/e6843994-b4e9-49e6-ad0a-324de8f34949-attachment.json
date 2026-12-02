@@ -1,0 +1,11 @@
+{
+  "reference": "commissioned-edge-router-20261201",
+  "expected": {
+    "linux": "d47d9d11954d29025517e288c9ac0e80a3af98a8af988df02bc22c4043715b27",
+    "rootfs": "67f2a4a09dd66d0f4f89d59e33f804d50447afc7d540685bf7e1e015d39f02e3"
+  },
+  "observed": {
+    "linux": "d47d9d11954d29025517e288c9ac0e80a3af98a8af988df02bc22c4043715b27",
+    "rootfs": "67f2a4a09dd66d0f4f89d59e33f804d50447afc7d540685bf7e1e015d39f02e3"
+  }
+}

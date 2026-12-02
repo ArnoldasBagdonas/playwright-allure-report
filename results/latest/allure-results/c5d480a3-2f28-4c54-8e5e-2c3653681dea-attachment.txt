@@ -1,0 +1,3 @@
+INFO     harness.bench:bench.py:60 1. Preview the alternative DNS address and discard the draft — The editor returns to the original address and every observation during the edit still identifies it.
+INFO     harness.bench:bench.py:60 2. Save the alternative destination and reconnect during its trial — The router reboots into a timed trial and publishes the alternative service address.
+INFO     harness.bench:bench.py:60 3. Revert the trial and sign in again to the original service — The router restarts before the trial deadline and publishes the original address with no pending decision.

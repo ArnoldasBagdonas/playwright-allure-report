@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-12-01T21:30:49.834334+00:00",
+  "scope": "mixed",
+  "revision": "3aceb94417900261657dfc6643ecc728b726ff6e",
+  "exitstatus": 1,
+  "journey_scopes": [
+    "management",
+    "physical"
+  ],
+  "finished_utc": "2026-12-01T21:33:13.298772+00:00",
+  "verdicts": {
+    "broken": 11
+  },
+  "firmware": null
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Routing preferences · Local simulation</title>
+<style>
+  body { margin: 3rem auto; max-width: 46rem; font: 1.15rem/1.5 system-ui, sans-serif; color: #172f36 }
+  h1 { margin-bottom: .2rem }
+  p { margin: .4rem 0 1.5rem }
+  fieldset { display: grid; gap: .8rem; padding: 1.2rem }
+  input { display: block; font: inherit; width: 7rem }
+  button { margin: 1rem 0; padding: .5rem 1rem; font: inherit }
+  output { display: block; font-weight: 600 }
+</style>
+<h1>Routing preferences</h1>
+<p>Local simulation for the forwarding test. The uplink with the lower metric is preferred.</p>
+<form>
+  <fieldset>
+    <legend>Uplink priorities</legend>
+    <label>Ethernet metric <input id="ethernet" type="number" value="10" required></label>
+    <label>Wi-Fi metric <input id="wifi" type="number" value="20" required></label>
+  </fieldset>
+  <button>Apply preference</button>
+</form>
+<output aria-live="polite">Preferred uplink: Ethernet</output>
+<script>
+  document.querySelector("form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const ethernetMetric = document.querySelector("#ethernet").valueAsNumber;
+    const wifiMetric = document.querySelector("#wifi").valueAsNumber;
+    const preferred = wifiMetric < ethernetMetric ? "Wi-Fi" : "Ethernet";
+    await window.applyPreference(preferred);
+    document.querySelector("output").value = "Preferred uplink: " + preferred;
+  });
+</script>
+</html>

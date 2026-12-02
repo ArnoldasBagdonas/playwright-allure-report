@@ -1,0 +1,18 @@
+{
+  "management_ip": "192.168.50.233",
+  "management_link": "ethernet",
+  "certificate_name": "esp32s3-b8f862fad64c.devices.veikalis.lt",
+  "credentials_file": "/home/john/Projects/Buildroot-Demo-for-ESP32-S3-WROOM-1-MCN8R8/provision/router-ui/admin.txt",
+  "ip_entry": true,
+  "chrome": "/usr/bin/google-chrome",
+  "dns_name": "qa-service.home.arpa",
+  "addresses": {
+    "A": "192.168.50.248",
+    "B": "10.42.73.1"
+  },
+  "port": 17443,
+  "usb_port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_B8:F8:62:FA:D6:4C-if00",
+  "hotspot_interface": "hotspot0",
+  "peer": null,
+  "usb_container_image": "sha256:ec18c3ea8d905202d42f33bec3cf14a5e7a56584e2865fe56186135e1990a080"
+}

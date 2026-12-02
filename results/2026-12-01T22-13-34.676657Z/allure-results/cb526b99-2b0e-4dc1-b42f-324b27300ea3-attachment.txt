@@ -1,0 +1,1 @@
+INFO     harness.bench:bench.py:60 1. Identify the router and its management and wireless links — The signed-in router matches the commissioned release and the hotspot sees its wireless WAN station.

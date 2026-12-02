@@ -1,0 +1,3 @@
+INFO     dutqa.dut:dut.py:43 1. Try a different DNS destination and observe it during the trial — The router publishes the trial DNS address and asks for confirmation.
+INFO     dutqa.dut:dut.py:43 2. Close the browser and observe the device deadline independently — With the browser closed, the device reaches its own deadline, reboots and returns to idle.
+INFO     dutqa.dut:dut.py:43 3. Sign in again and use the original destination after automatic rollback — A fresh session shows the original DNS address. In physical scope, the client reaches it.

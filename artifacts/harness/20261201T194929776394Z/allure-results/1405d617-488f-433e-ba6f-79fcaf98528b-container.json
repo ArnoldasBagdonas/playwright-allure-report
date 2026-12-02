@@ -1,0 +1,1 @@
+{"uuid": "db7b4a84-c7c1-4a3e-9d38-7ffab9fac2e9", "children": ["cb08d08b-19b4-485f-bf43-d345f564116a"], "befores": [{"name": "tmp_path", "status": "passed", "start": 1796154570007, "stop": 1796154570007}], "afters": [{"name": "tmp_path::0", "status": "passed", "start": 1796154570008, "stop": 1796154570008}], "start": 1796154570007, "stop": 1796154570008}

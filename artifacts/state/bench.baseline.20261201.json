@@ -1,0 +1,11 @@
+{
+  "partition_sha256": {
+    "linux": "d47d9d11954d29025517e288c9ac0e80a3af98a8af988df02bc22c4043715b27",
+    "rootfs": "67f2a4a09dd66d0f4f89d59e33f804d50447afc7d540685bf7e1e015d39f02e3"
+  },
+  "name": "commissioned-edge-router-20261201",
+  "firmware_version": "a37878516b4b10817af707156b496c386f9fa3ba-dirty",
+  "active_bank": "A",
+  "settings_sha256": "f5daf631bbf484a98f6025f2ea8b16242e199d6c1ef4dcb8b48815e99f5d9711",
+  "firmware_record_sha256": "b45a59805e1d4b6ba998f3fc3c75473873aa4b12f5f3448973a551365925b742"
+}

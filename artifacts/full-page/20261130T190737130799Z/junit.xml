@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="5" time="1180.331" timestamp="2026-11-30T21:07:37.134091+02:00" hostname="john-Yoga-Pro-7-15ASH11"><testcase classname="tests.test_01_bench" name="test_bench" time="101.325"><failure message="AssertionError: Could not bind controlled endpoint B&#10;assert '[Errno 99] Cannot assign requested address' is None&#10; +  where '[Errno 99] Cannot assign requested address' = &lt;built-in method get of dict object at 0x7a7169446380&gt;('bind_error')&#10; +    where &lt;built-in method get of dict object at 0x7a7169446380&gt; = {'bind_error': '[Errno 99] Cannot assign requested address', 'exit_code': None, 'response': {}}.get">tests/test_01_bench.py:28: in test_bench
+    assert endpoint.get("bind_error") is None, f"Could not bind controlled endpoint {label}"
+E   AssertionError: Could not bind controlled endpoint B
+E   assert '[Errno 99] Cannot assign requested address' is None
+E    +  where '[Errno 99] Cannot assign requested address' = &lt;built-in method get of dict object at 0x7a7169446380&gt;('bind_error')
+E    +    where &lt;built-in method get of dict object at 0x7a7169446380&gt; = {'bind_error': '[Errno 99] Cannot assign requested address', 'exit_code': None, 'response': {}}.get</failure></testcase><testcase classname="tests.test_02_discard" name="test_edit_and_discard" time="17.749"><failure message="AssertionError: assert '10.42.73.1' == '192.168.50.248'&#10;  &#10;  - 192.168.50.248&#10;  + 10.42.73.1">tests/test_02_discard.py:31: in test_edit_and_discard
+    assert router.ui.displayed_dns_address(router.dns_name) == router.addresses["A"]
+E   AssertionError: assert '10.42.73.1' == '192.168.50.248'
+E     
+E     - 192.168.50.248
+E     + 10.42.73.1</failure></testcase><testcase classname="tests.test_03_confirm" name="test_save_and_confirm" time="116.591" /><testcase classname="tests.test_04_revert" name="test_save_and_revert" time="185.275" /><testcase classname="tests.test_05_walkaway" name="test_save_and_walk_away" time="758.959" /></testsuite></testsuites>

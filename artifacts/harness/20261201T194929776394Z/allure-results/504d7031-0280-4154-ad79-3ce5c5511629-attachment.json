@@ -1,0 +1,12 @@
+{
+  "masks": [
+    "#last-sync",
+    "#refresh-glyph",
+    "#notice-detail"
+  ],
+  "rectangles": [],
+  "reference_requested": false,
+  "reference_run": null,
+  "reference_size": null,
+  "changed_pixels": null
+}

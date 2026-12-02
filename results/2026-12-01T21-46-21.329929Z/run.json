@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-12-01T21:46:21.329929+00:00",
+  "scope": "physical",
+  "revision": "3aceb94417900261657dfc6643ecc728b726ff6e",
+  "exitstatus": -15,
+  "verdicts": {
+    "skipped": 2
+  },
+  "firmware": null
+}

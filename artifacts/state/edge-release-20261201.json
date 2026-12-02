@@ -1,0 +1,37 @@
+{
+  "firmware": {
+    "reported_version": "a37878516b4b10817af707156b496c386f9fa3ba-dirty",
+    "active_bank": "A",
+    "observed_partition_sha256": {
+      "linux": "d47d9d11954d29025517e288c9ac0e80a3af98a8af988df02bc22c4043715b27",
+      "rootfs": "67f2a4a09dd66d0f4f89d59e33f804d50447afc7d540685bf7e1e015d39f02e3"
+    }
+  },
+  "provenance": {
+    "method": "Reconstructed expected active partition bytes from verified release components, erased sector ends and preserved backup tails; commissioning checks the device independently.",
+    "release_sha256": "98514578b7b7991a9c177248e953696c4d38ae5443edea0e82434cdde2a21bfc",
+    "build_manifest_sha256": "49700e469304651cf7d2ff60c1726c581ad31240cde510338e2ddc1f323a0994",
+    "backup_sha256": "5a7a39774fc94aa29fed0e87bb7642240101f814f48a23985443fb3ddf81695d",
+    "installed_brand_record_sha256": "4890e138d5000945d58cfed0e33d46b58aacbdea326c4bc510195a0248a1fd96",
+    "components": {
+      "linux": {
+        "file": "xipImage",
+        "offset": 851968,
+        "size": 2729664,
+        "capacity": 3014656,
+        "erase_start": 851968,
+        "erase_end": 3584000,
+        "sha256": "d87bdef1e7c71ee9effb400e3eb26eb81229d9cbf7fc7771387752d11e08bb89"
+      },
+      "rootfs": {
+        "file": "rootfs.cramfs",
+        "offset": 3866624,
+        "size": 4276224,
+        "capacity": 4521984,
+        "erase_start": 3866624,
+        "erase_end": 8142848,
+        "sha256": "f69aa3c2e486e708c04b5da2fdc110982ec49975d407f88fffe7c29c8fb70f2e"
+      }
+    }
+  }
+}

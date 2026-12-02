@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.7.0 -- /tmp/edge-qa-env/bin/python
+cachedir: .pytest_cache
+rootdir: /home/john/Projects/QA-Automation
+configfile: pytest.ini
+collecting ... collected 1 item
+
+tests/test_01_bench.py::test_bench ERROR                                 [100%]
+
+==================================== ERRORS ====================================
+_________________________ ERROR at setup of test_bench _________________________
+tests/conftest.py:70: in rig
+    pytest.fail("Physical preflight blocked: no AP client adapter configured")
+E   Failed: Physical preflight blocked: no AP client adapter configured
+- generated xml file: /home/john/Projects/QA-Automation/artifacts/physical/junit.xml -
+=========================== short test summary info ============================
+ERROR tests/test_01_bench.py::test_bench - Failed: Physical preflight blocked...
+============================== 1 error in 11.75s ===============================

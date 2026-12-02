@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="16.743" timestamp="2026-11-30T19:28:13.279733+00:00" hostname="john-Yoga-Pro-7-15ASH11"><testcase classname="tests.test_01_bench" name="test_bench" time="16.722"><error message="failed on setup with &quot;RuntimeError: Physical preflight blocked: no AP client adapter configured&quot;">tests/conftest.py:72: in router_session
+    raise RuntimeError("Physical preflight blocked: no AP client adapter configured")
+E   RuntimeError: Physical preflight blocked: no AP client adapter configured</error></testcase></testsuite></testsuites>

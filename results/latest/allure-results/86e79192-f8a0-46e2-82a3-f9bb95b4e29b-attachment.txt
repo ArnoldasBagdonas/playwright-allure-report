@@ -1,0 +1,4 @@
+INFO     harness.bench:bench.py:60 1. Move the service and read the published DNS record during its trial — The published DNS address changes only after Save and reboot.
+INFO     harness.bench:bench.py:60 2. Keep the new settings and restart the router independently — The device confirms persistent storage and returns to idle after the independent restart.
+INFO     harness.bench:bench.py:60 3. Sign in as the next administrator and read the published service address — The next administrator sees the intended new address in the published DNS table.
+INFO     test_07_confirmed_dns_handover:test_07_confirmed_dns_handover.py:105 qa-service.home.arpa — expected 10.42.73.1, observed 10.42.73.1

@@ -1,0 +1,19 @@
+{
+  "management_ip": "192.168.50.233",
+  "management_link": "ethernet",
+  "certificate_name": "esp32s3-b8f862fad64c.devices.veikalis.lt",
+  "credentials_file": "/run/edge-qa-login",
+  "ip_entry": true,
+  "dns_name": "qa-service.home.arpa",
+  "addresses": {
+    "A": "192.168.50.248",
+    "B": "10.42.73.1"
+  },
+  "port": 17443,
+  "usb_port": "/dev/edge-router",
+  "hotspot_interface": "hotspot0",
+  "peer": null,
+  "state_dir": "/bench",
+  "baseline_file": "bench.baseline.20261201.json",
+  "mdns_hostname": "esp32s3.local"
+}

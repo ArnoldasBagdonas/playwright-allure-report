@@ -1,0 +1,79 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/QA-Automation
+configfile: pytest.ini
+plugins: allure-pytest-2.15.3
+collecting ... collected 11 items
+
+router_tests/test_01_factory_defaults.py::test_restore_factory_defaults ERROR [  9%]
+router_tests/test_02_ethernet_lan.py::test_ethernet_lan_routes_through_wifi ERROR [ 18%]
+router_tests/test_03_cable_failover.py::test_cable_failover_and_return ERROR [ 27%]
+router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[management] ERROR [ 36%]
+router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[physical] ERROR [ 45%]
+router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[management] ERROR [ 54%]
+router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[physical] ERROR [ 63%]
+router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[management] ERROR [ 72%]
+router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[physical] ERROR [ 81%]
+router_tests/test_07_confirmed_dns_handover.py::test_next_administrator_sees_confirmed_dns_address[management] ERROR [ 90%]
+router_tests/examples/test_missed_dns_confirmation.py::test_persistence_check_detects_missed_dns_confirmation[management] ERROR [100%]
+
+==================================== ERRORS ====================================
+_______________ ERROR at setup of test_restore_factory_defaults ________________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+___________ ERROR at setup of test_ethernet_lan_routes_through_wifi ____________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+_______________ ERROR at setup of test_cable_failover_and_return _______________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+________ ERROR at setup of test_unsaved_routing_priorities[management] _________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+_________ ERROR at setup of test_unsaved_routing_priorities[physical] __________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+__________ ERROR at setup of test_try_wireless_and_revert[management] __________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+___________ ERROR at setup of test_try_wireless_and_revert[physical] ___________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+________ ERROR at setup of test_unconfirmed_dns_rolls_back[management] _________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+_________ ERROR at setup of test_unconfirmed_dns_rolls_back[physical] __________
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+_ ERROR at setup of test_next_administrator_sees_confirmed_dns_address[management] _
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+_ ERROR at setup of test_persistence_check_detects_missed_dns_confirmation[management] _
+harness/fixtures.py:112: in dut
+    raise RuntimeError("Kernel or root filesystem differs from the commissioned image")
+E   RuntimeError: Kernel or root filesystem differs from the commissioned image
+---- generated xml file: /workspaces/QA-Automation/results/latest/junit.xml ----
+=========================== short test summary info ============================
+ERROR router_tests/test_01_factory_defaults.py::test_restore_factory_defaults
+ERROR router_tests/test_02_ethernet_lan.py::test_ethernet_lan_routes_through_wifi
+ERROR router_tests/test_03_cable_failover.py::test_cable_failover_and_return
+ERROR router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[management]
+ERROR router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[physical]
+ERROR router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[management]
+ERROR router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[physical]
+ERROR router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[management]
+ERROR router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[physical]
+ERROR router_tests/test_07_confirmed_dns_handover.py::test_next_administrator_sees_confirmed_dns_address[management]
+ERROR router_tests/examples/test_missed_dns_confirmation.py::test_persistence_check_detects_missed_dns_confirmation[management]
+======================== 11 errors in 143.16s (0:02:23) ========================

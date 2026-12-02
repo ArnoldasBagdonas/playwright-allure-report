@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-12-01T19:49:29.776394+00:00",
+  "scope": "simulated forwarding",
+  "revision": "74001d17047e85cbd72705fd58729acd56e33a48",
+  "exitstatus": 0,
+  "journey_scopes": [
+    "simulated forwarding"
+  ],
+  "finished_utc": "2026-12-01T19:49:32.331609+00:00"
+}

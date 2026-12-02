@@ -1,0 +1,20 @@
+{
+  "management_ip": "192.0.2.20",
+  "mdns_hostname": "edge-router.local",
+  "baseline_file": "bench.baseline.json",
+  "management_link": "ethernet",
+  "certificate_name": "edge.lab.example",
+  "credentials_file": "/private/edge-router-login.txt",
+  "ip_entry": false,
+  "dns_name": "qa-service.home.arpa",
+  "addresses": {"A": "192.0.2.10", "B": "198.51.100.1"},
+  "port": 17443,
+  "usb_port": "/dev/serial/by-id/your-board",
+  "hotspot_interface": "ap0",
+  "peer": {
+    "ssh": "qa@bench-peer",
+    "interface": "wlan0",
+    "dns": "192.168.4.1",
+    "bssid": "02:00:00:00:00:01"
+  }
+}

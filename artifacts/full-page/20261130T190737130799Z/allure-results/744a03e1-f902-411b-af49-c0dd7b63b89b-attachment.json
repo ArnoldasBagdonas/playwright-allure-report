@@ -1,0 +1,239 @@
+[
+  {
+    "t": 103.921,
+    "utc": "2026-11-30T19:09:21.070236+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "status",
+    "uptime_seconds": 62,
+    "state": "idle",
+    "transaction_id": 1027911439,
+    "confirm_remaining": 0,
+    "boot_low": 9505.216974498,
+    "boot_high": 9508.127211434,
+    "boot": 9506.672092966,
+    "when": 9570.127213844,
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 107.468,
+    "utc": "2026-11-30T19:09:24.616507+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "status",
+    "uptime_seconds": 65,
+    "state": "idle",
+    "transaction_id": 1027911439,
+    "confirm_remaining": 0,
+    "boot_low": 9506.127587783,
+    "boot_high": 9508.673513985,
+    "boot": 9507.400550884,
+    "when": 9573.673516025,
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 110.767,
+    "utc": "2026-11-30T19:09:27.915800+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "status",
+    "uptime_seconds": 68,
+    "state": "idle",
+    "transaction_id": 1027911439,
+    "confirm_remaining": 0,
+    "boot_low": 9506.673861915,
+    "boot_high": 9508.972803197,
+    "boot": 9507.823332556,
+    "when": 9576.972804897,
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 113.483,
+    "utc": "2026-11-30T19:09:30.632104+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "status",
+    "uptime_seconds": 72,
+    "state": "idle",
+    "transaction_id": 1027911439,
+    "confirm_remaining": 0,
+    "boot_low": 9505.973096187,
+    "boot_high": 9507.689107797,
+    "boot": 9506.831101992,
+    "when": 9579.689109527,
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 113.572,
+    "utc": "2026-11-30T19:09:30.721341+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "screenshot",
+    "label": "Unsaved B",
+    "component": "Full page",
+    "path": "screenshots/test_edit_and_discard-unsaved-b-page.png",
+    "sha256": "73e3f9ca02ae48dadd21bf7f6403147df0ff6c581a44e1f1e5cc72b7947ad440",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 113.626,
+    "utc": "2026-11-30T19:09:30.775037+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "visual_comparison",
+    "label": "Unsaved B",
+    "masks": [
+      "#last-sync",
+      "#refresh-glyph",
+      "#notice-detail"
+    ],
+    "rectangles": [
+      [
+        1290,
+        18,
+        1309,
+        46
+      ]
+    ],
+    "reference_requested": false,
+    "reference_size": null,
+    "changed_pixels": null,
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 113.703,
+    "utc": "2026-11-30T19:09:30.852279+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "screenshot",
+    "label": "Unsaved B",
+    "component": "DNS record",
+    "path": "screenshots/0002.png",
+    "sha256": "d6e0fa162798a1b80dc5cf0ac2f4f515f25cc7abf1c885cca253bf3e95e20b46",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 113.787,
+    "utc": "2026-11-30T19:09:30.935540+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "screenshot",
+    "label": "Unsaved B",
+    "component": "Draft controls",
+    "path": "screenshots/0003.png",
+    "sha256": "b8e7c9a2b537b16ceed2cf6c451ce4e175d7cc605204e36bab99f3ca6a48bbe3",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 115.122,
+    "utc": "2026-11-30T19:09:32.270888+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "runtime_dns",
+    "label": "A",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 115.174,
+    "utc": "2026-11-30T19:09:32.323331+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "runtime_dns",
+    "label": "A",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 116.46,
+    "utc": "2026-11-30T19:09:33.609357+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "status",
+    "uptime_seconds": 74,
+    "state": "idle",
+    "transaction_id": 1027911439,
+    "confirm_remaining": 0,
+    "boot_low": 9506.689862108,
+    "boot_high": 9508.666344798,
+    "boot": 9507.678103453,
+    "when": 9582.666347218,
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 116.914,
+    "utc": "2026-11-30T19:09:34.063261+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "runtime_dns",
+    "label": "A",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 119.289,
+    "utc": "2026-11-30T19:09:36.437772+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "runtime_dns",
+    "label": "A",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 119.357,
+    "utc": "2026-11-30T19:09:36.506037+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "screenshot",
+    "label": "Call failure",
+    "component": "Full page",
+    "path": "screenshots/test_edit_and_discard-call-failure-page.png",
+    "sha256": "5b68df06fe3290e4f1fc79c651b7bc041cd941d1e35c38f5a9627cf0ff5bae8a",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 119.404,
+    "utc": "2026-11-30T19:09:36.553030+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "visual_comparison",
+    "label": "Call failure",
+    "masks": [
+      "#last-sync",
+      "#refresh-glyph",
+      "#notice-detail"
+    ],
+    "rectangles": [
+      [
+        1290,
+        18,
+        1309,
+        46
+      ]
+    ],
+    "reference_requested": false,
+    "reference_size": null,
+    "changed_pixels": null,
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 119.485,
+    "utc": "2026-11-30T19:09:36.633765+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "screenshot",
+    "label": "Call failure",
+    "component": "DNS record",
+    "path": "screenshots/0004.png",
+    "sha256": "84eb0c23d19f49c3c1749985eae3bb8e010db7655c6c5cd19ba06cf2cd58979e",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  },
+  {
+    "t": 119.485,
+    "utc": "2026-11-30T19:09:36.633833+00:00",
+    "scope": "management",
+    "case": "test_edit_and_discard",
+    "event": "pytest_result",
+    "test": "test_edit_and_discard",
+    "phase": "call",
+    "verdict": "failed",
+    "nodeid": "tests/test_02_discard.py::test_edit_and_discard"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-12-01T19:39:41.235183+00:00",
+  "scope": "mixed",
+  "revision": "74001d17047e85cbd72705fd58729acd56e33a48",
+  "exitstatus": 1,
+  "journey_scopes": [
+    "management",
+    "physical"
+  ],
+  "finished_utc": "2026-12-01T20:19:38.838415+00:00"
+}

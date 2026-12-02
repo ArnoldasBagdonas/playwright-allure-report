@@ -1,0 +1,7 @@
+**
+!requirements.txt
+!.devcontainer
+!.devcontainer/Dockerfile
+!scripts
+!scripts/install-allure.sh
+!.devcontainer/start-viewer.sh

@@ -1,0 +1,3 @@
+INFO     dutqa.dut:dut.py:43 1. Edit the uplink priorities and leave the draft open — The editor prefers Wi-Fi while the running priorities still prefer Ethernet.
+INFO     dutqa.dut:dut.py:43 2. Discard the edit and read the restored priorities — Both priorities return to their saved values and the trial and draft controls disappear.
+INFO     dutqa.dut:dut.py:43 3. Inspect the connection and router observations spanning the edit and discard — Uptime stays continuous. In physical scope, sampled requests use the same Ethernet connection.

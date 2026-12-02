@@ -1,0 +1,4 @@
+INFO     harness.bench:bench.py:60 1. Read the initial uplink preference — Ethernet is connected and has the preferred metric.
+INFO     harness.bench:bench.py:60 2. Prefer Wi-Fi and save the trial settings — Wi-Fi is preferred during the new settings trial.
+INFO     harness.bench:bench.py:60 3. Inspect the active wireless preference while Ethernet remains available — Ethernet stays connected. In physical scope, the receiver sees the Wi-Fi WAN source.
+INFO     harness.bench:bench.py:60 4. Revert the trial before its deadline and use Ethernet again — Explicit revert restarts the router before expiry and restores the Ethernet preference.

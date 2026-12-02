@@ -1,0 +1,424 @@
+[
+  {
+    "uptime_seconds": 85,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.928717871,
+    "boot_high": 98929.192489666,
+    "boot": 98928.0606037685,
+    "when": 99014.192491786
+  },
+  {
+    "uptime_seconds": 89,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.192886984,
+    "boot_high": 98928.709114752,
+    "boot": 98927.451000868,
+    "when": 99017.709116232
+  },
+  {
+    "uptime_seconds": 92,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.709399149,
+    "boot_high": 98929.081065831,
+    "boot": 98927.89523249,
+    "when": 99021.081067261
+  },
+  {
+    "uptime_seconds": 96,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.081360308,
+    "boot_high": 98928.260223087,
+    "boot": 98927.1707916975,
+    "when": 99024.260225977
+  },
+  {
+    "uptime_seconds": 99,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.260605815,
+    "boot_high": 98928.503883626,
+    "boot": 98927.3822447205,
+    "when": 99027.503885996
+  },
+  {
+    "uptime_seconds": 103,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98925.504193693,
+    "boot_high": 98928.601975429,
+    "boot": 98927.053084561,
+    "when": 99031.601977319
+  },
+  {
+    "uptime_seconds": 106,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.602304166,
+    "boot_high": 98928.261028009,
+    "boot": 98927.4316660875,
+    "when": 99034.261030389
+  },
+  {
+    "uptime_seconds": 109,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.261347887,
+    "boot_high": 98928.693698816,
+    "boot": 98927.4775233515,
+    "when": 99037.693700876
+  },
+  {
+    "uptime_seconds": 112,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.693990013,
+    "boot_high": 98928.610379814,
+    "boot": 98927.65218491349,
+    "when": 99040.610381494
+  },
+  {
+    "uptime_seconds": 116,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98925.610692311,
+    "boot_high": 98928.221518408,
+    "boot": 98926.9161053595,
+    "when": 99044.221526388
+  },
+  {
+    "uptime_seconds": 119,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.221898936,
+    "boot_high": 98928.400616154,
+    "boot": 98927.31125754499,
+    "when": 99047.400618114
+  },
+  {
+    "uptime_seconds": 122,
+    "state": "idle",
+    "transaction_id": 2493660533,
+    "confirm_remaining": 0,
+    "boot_low": 98926.400935671,
+    "boot_high": 98928.399388219,
+    "boot": 98927.400161945,
+    "when": 99050.399389729
+  },
+  {
+    "uptime_seconds": 129,
+    "state": "queued",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 0,
+    "boot_low": 98922.399659716,
+    "boot_high": 98928.731707529,
+    "boot": 98925.5656836225,
+    "when": 99057.731709959
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99064.737436221
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99071.743098882
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99078.74823029
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99085.754131432
+  },
+  {
+    "error": "ConnectionRefusedError",
+    "when": 99091.885047226
+  },
+  {
+    "error": "ConnectionRefusedError",
+    "when": 99095.973311635
+  },
+  {
+    "uptime_seconds": 36,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 574,
+    "boot_low": 99060.973714183,
+    "boot_high": 99062.897896834,
+    "boot": 99061.93580550849,
+    "when": 99098.897899134
+  },
+  {
+    "uptime_seconds": 39,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 571,
+    "boot_low": 99060.898259752,
+    "boot_high": 99063.254640943,
+    "boot": 99062.0764503475,
+    "when": 99102.254642773
+  },
+  {
+    "uptime_seconds": 42,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 568,
+    "boot_low": 99061.254952221,
+    "boot_high": 99063.297121664,
+    "boot": 99062.2760369425,
+    "when": 99105.297124704
+  },
+  {
+    "uptime_seconds": 46,
+    "state": "idle",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 0,
+    "boot_low": 99060.297480282,
+    "boot_high": 99062.66097549,
+    "boot": 99061.479227886,
+    "when": 99108.66097766
+  },
+  {
+    "uptime_seconds": 49,
+    "state": "idle",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 0,
+    "boot_low": 99060.661304708,
+    "boot_high": 99062.946883215,
+    "boot": 99061.8040939615,
+    "when": 99111.946884785
+  },
+  {
+    "uptime_seconds": 52,
+    "state": "idle",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 0,
+    "boot_low": 99060.947197153,
+    "boot_high": 99062.991704872,
+    "boot": 99061.9694510125,
+    "when": 99114.991707462
+  },
+  {
+    "uptime_seconds": 55,
+    "state": "idle",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 0,
+    "boot_low": 99060.99207703,
+    "boot_high": 99063.18788475,
+    "boot": 99062.08998089,
+    "when": 99118.18788749
+  },
+  {
+    "uptime_seconds": 58,
+    "state": "idle",
+    "transaction_id": 2494766096,
+    "confirm_remaining": 0,
+    "boot_low": 99061.188263408,
+    "boot_high": 99063.025954483,
+    "boot": 99062.10710894549,
+    "when": 99121.025956963
+  },
+  {
+    "uptime_seconds": 65,
+    "state": "queued",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 0,
+    "boot_low": 99057.026360371,
+    "boot_high": 99062.784657997,
+    "boot": 99059.905509184,
+    "when": 99127.784660197
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99134.790125077
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99141.793899235
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99148.799667117
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99155.805284818
+  },
+  {
+    "error": "ConnectionRefusedError",
+    "when": 99161.968942396
+  },
+  {
+    "error": "ConnectionRefusedError",
+    "when": 99165.029406465
+  },
+  {
+    "uptime_seconds": 36,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 574,
+    "boot_low": 99130.029750643,
+    "boot_high": 99132.026926252,
+    "boot": 99131.0283384475,
+    "when": 99168.026928082
+  },
+  {
+    "uptime_seconds": 39,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 571,
+    "boot_low": 99130.02721796,
+    "boot_high": 99132.416059533,
+    "boot": 99131.2216387465,
+    "when": 99171.416061793
+  },
+  {
+    "uptime_seconds": 42,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 568,
+    "boot_low": 99130.416432551,
+    "boot_high": 99132.541533458,
+    "boot": 99131.4789830045,
+    "when": 99174.541536238
+  },
+  {
+    "uptime_seconds": 45,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 565,
+    "boot_low": 99130.541848116,
+    "boot_high": 99132.660112128,
+    "boot": 99131.60098012199,
+    "when": 99177.660114448
+  },
+  {
+    "uptime_seconds": 48,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 562,
+    "boot_low": 99130.660405545,
+    "boot_high": 99132.519046307,
+    "boot": 99131.589725926,
+    "when": 99180.519048437
+  },
+  {
+    "uptime_seconds": 51,
+    "state": "awaiting_confirmation",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 559,
+    "boot_low": 99130.519347244,
+    "boot_high": 99132.901412834,
+    "boot": 99131.710380039,
+    "when": 99183.901414834
+  },
+  {
+    "uptime_seconds": 54,
+    "state": "idle",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 0,
+    "boot_low": 99130.901661021,
+    "boot_high": 99132.664562466,
+    "boot": 99131.7831117435,
+    "when": 99186.664564956
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99193.670135167
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99200.675837118
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99207.679424306
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99214.681838416
+  },
+  {
+    "error": "TimeoutError",
+    "when": 99221.687470097
+  },
+  {
+    "error": "ConnectionRefusedError",
+    "when": 99223.697352147
+  },
+  {
+    "uptime_seconds": 36,
+    "state": "idle",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 0,
+    "boot_low": 99188.697714415,
+    "boot_high": 99190.601659103,
+    "boot": 99189.649686759,
+    "when": 99226.601661683
+  },
+  {
+    "uptime_seconds": 39,
+    "state": "idle",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 0,
+    "boot_low": 99188.602013861,
+    "boot_high": 99190.963691017,
+    "boot": 99189.782852439,
+    "when": 99229.963693067
+  },
+  {
+    "uptime_seconds": 42,
+    "state": "idle",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 0,
+    "boot_low": 99188.964030455,
+    "boot_high": 99191.014555373,
+    "boot": 99189.98929291399,
+    "when": 99233.014557073
+  },
+  {
+    "uptime_seconds": 46,
+    "state": "idle",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 0,
+    "boot_low": 99188.014857711,
+    "boot_high": 99190.245997782,
+    "boot": 99189.1304277465,
+    "when": 99236.246008472
+  },
+  {
+    "uptime_seconds": 49,
+    "state": "idle",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 0,
+    "boot_low": 99188.24639285,
+    "boot_high": 99190.170552951,
+    "boot": 99189.2084729005,
+    "when": 99239.170554891
+  },
+  {
+    "uptime_seconds": 52,
+    "state": "idle",
+    "transaction_id": 2913739488,
+    "confirm_remaining": 0,
+    "boot_low": 99188.170806678,
+    "boot_high": 99190.342905463,
+    "boot": 99189.2568560705,
+    "when": 99242.342907663
+  }
+]

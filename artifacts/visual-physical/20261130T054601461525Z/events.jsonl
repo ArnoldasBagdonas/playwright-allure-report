@@ -1,0 +1,8 @@
+{"t": 0.805, "utc": "2026-11-30T05:46:02.278721+00:00", "scope": "physical", "case": "setup", "event": "management_path", "link": "ethernet", "ip": "192.168.50.233", "ap_lan": "192.168.4.1", "wifi_wan": "10.42.73.195"}
+{"t": 0.965, "utc": "2026-11-30T05:46:02.438975+00:00", "scope": "physical", "case": "setup", "event": "hotspot_association", "matched_wifi_wan": true}
+{"t": 1.521, "utc": "2026-11-30T05:46:02.994593+00:00", "scope": "physical", "case": "setup", "event": "firmware", "version": "a37878516b4b10817af707156b496c386f9fa3ba-dirty", "bank": "A"}
+{"t": 1.619, "utc": "2026-11-30T05:46:03.092484+00:00", "scope": "physical", "case": "setup", "event": "endpoint_self_checks", "labels": ["A", "B"]}
+{"t": 8.332, "utc": "2026-11-30T05:46:09.805882+00:00", "scope": "physical", "case": "setup", "event": "real_browser_login", "trust": "verified_leaf_key"}
+{"t": 9.936, "utc": "2026-11-30T05:46:11.409778+00:00", "scope": "physical", "case": "setup", "event": "status", "uptime_seconds": 90, "state": "idle", "transaction_id": 1953029808, "confirm_remaining": 0, "boot_low": 55333.870965948, "boot_high": 55336.474585867, "boot": 55335.1727759075, "when": 55426.474588567}
+{"t": 10.514, "utc": "2026-11-30T05:46:11.987987+00:00", "scope": "physical", "case": "setup", "event": "blocked", "reason": "No physical AP client adapter configured"}
+{"t": 11.109, "utc": "2026-11-30T05:46:12.582630+00:00", "scope": "physical", "case": "setup", "event": "screenshot_unavailable", "label": "Setup failure", "component": "DNS record", "reason": "Browser closed", "nodeid": "tests/test_01_bench.py::test_bench"}

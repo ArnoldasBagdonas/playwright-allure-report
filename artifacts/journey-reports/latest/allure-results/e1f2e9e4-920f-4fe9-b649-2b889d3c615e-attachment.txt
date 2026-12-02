@@ -1,0 +1,4 @@
+INFO     dutqa.dut:dut.py:43 1. Move the service and read the published DNS record during its trial — The published DNS address changes only after Save and reboot.
+INFO     dutqa.dut:dut.py:43 2. Leave the confirmation unanswered and observe automatic rollback — The unanswered trial expires and the device reboots without an administrator action.
+INFO     dutqa.dut:dut.py:43 3. Sign in as the next administrator and read the published service address — The persistence check expects the new address. The deliberate omission leaves the old address visible.
+INFO     test_missed_dns_confirmation:test_missed_dns_confirmation.py:85 qa-service.home.arpa — expected 10.42.73.1, observed 192.168.50.248

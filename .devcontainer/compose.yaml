@@ -1,0 +1,12 @@
+services:
+  qa:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    init: true
+    network_mode: host
+    shm_size: 1gb
+    working_dir: /workspaces/playwright-allure-report
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/playwright-allure-report

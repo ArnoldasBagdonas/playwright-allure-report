@@ -1,0 +1,11 @@
+{
+  "partition_sha256": {
+    "linux": "d47d9d11954d29025517e288c9ac0e80a3af98a8af988df02bc22c4043715b27",
+    "rootfs": "83fcd6cb07d76112bba6d6d5ae4f05ae1b75512256488c764c28905af61a2519"
+  },
+  "name": "commissioned-ethernet-bench",
+  "firmware_version": "a37878516b4b10817af707156b496c386f9fa3ba-dirty",
+  "active_bank": "A",
+  "settings_sha256": "f5daf631bbf484a98f6025f2ea8b16242e199d6c1ef4dcb8b48815e99f5d9711",
+  "firmware_record_sha256": "bd5373253bfa49de026319d78d3db5360484c0d02383d08f2fa1ebfc6f004c1b"
+}

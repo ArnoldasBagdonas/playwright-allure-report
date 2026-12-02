@@ -1,0 +1,669 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/QA-Automation
+configfile: pytest.ini
+plugins: allure-pytest-2.15.3
+collecting ... collected 16 items
+
+router_tests/test_00_bench.py::test_commissioned_service_path[management] ERROR [  6%]
+router_tests/test_00_bench.py::test_commissioned_service_path[physical] ERROR [ 12%]
+router_tests/test_01_factory_defaults.py::test_restore_factory_defaults ERROR [ 18%]
+router_tests/test_02_ethernet_lan.py::test_ethernet_lan_routes_through_wifi ERROR [ 25%]
+router_tests/test_03_cable_failover.py::test_cable_failover_and_return ERROR [ 31%]
+router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[management] ERROR [ 37%]
+router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[physical] ERROR [ 43%]
+router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[management] ERROR [ 50%]
+router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[physical] ERROR [ 56%]
+router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[management] ERROR [ 62%]
+router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[physical] ERROR [ 68%]
+router_tests/test_07_confirmed_dns_handover.py::test_next_administrator_sees_confirmed_dns_address[management] ERROR [ 75%]
+router_tests/test_07_confirmed_dns_handover.py::test_next_administrator_sees_confirmed_dns_address[physical] ERROR [ 81%]
+router_tests/test_08_dns_trial.py::test_discard_then_revert_a_dns_destination[management] ERROR [ 87%]
+router_tests/test_08_dns_trial.py::test_discard_then_revert_a_dns_destination[physical] ERROR [ 93%]
+router_tests/examples/test_missed_dns_confirmation.py::test_persistence_check_detects_missed_dns_confirmation[management] ERROR [100%]
+
+==================================== ERRORS ====================================
+_________ ERROR at setup of test_commissioned_service_path[management] _________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-a0n20s --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=1780
+E     - [pid=1780][err] [1780:1857:1201/220704.777800:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=1780][err] [1780:1780:1201/220704.778814:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=1780][err] [1780:1780:1201/220704.778823:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=1780] <gracefully close start>
+E     - [pid=1780] <kill>
+E     - [pid=1780] <will force kill>
+E     - [pid=1780] <process did exit: exitCode=1, signal=null>
+E     - [pid=1780] starting temporary directories cleanup
+E     - [pid=1780] finished temporary directories cleanup
+E     - [pid=1780] <gracefully close end>
+__________ ERROR at setup of test_commissioned_service_path[physical] __________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-C4u9jv --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2049
+E     - [pid=2049][err] [2049:2063:1201/220705.453736:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2049][err] [2049:2049:1201/220705.454625:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2049][err] [2049:2049:1201/220705.454631:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2049] <gracefully close start>
+E     - [pid=2049] <kill>
+E     - [pid=2049] <will force kill>
+E     - [pid=2049] <process did exit: exitCode=1, signal=null>
+E     - [pid=2049] starting temporary directories cleanup
+E     - [pid=2049] finished temporary directories cleanup
+E     - [pid=2049] <gracefully close end>
+_______________ ERROR at setup of test_restore_factory_defaults ________________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-ZezeVb --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2083
+E     - [pid=2083][err] [2083:2097:1201/220706.132830:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2083][err] [2083:2083:1201/220706.133612:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2083][err] [2083:2083:1201/220706.133618:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2083] <gracefully close start>
+E     - [pid=2083] <kill>
+E     - [pid=2083] <will force kill>
+E     - [pid=2083] <process did exit: exitCode=1, signal=null>
+E     - [pid=2083] starting temporary directories cleanup
+E     - [pid=2083] finished temporary directories cleanup
+E     - [pid=2083] <gracefully close end>
+___________ ERROR at setup of test_ethernet_lan_routes_through_wifi ____________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-CnELAc --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2117
+E     - [pid=2117][err] [2117:2131:1201/220706.827316:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2117][err] [2117:2117:1201/220706.827964:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2117][err] [2117:2117:1201/220706.827969:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2117] <gracefully close start>
+E     - [pid=2117] <kill>
+E     - [pid=2117] <will force kill>
+E     - [pid=2117] <process did exit: exitCode=1, signal=null>
+E     - [pid=2117] starting temporary directories cleanup
+E     - [pid=2117] finished temporary directories cleanup
+E     - [pid=2117] <gracefully close end>
+_______________ ERROR at setup of test_cable_failover_and_return _______________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-HoEJ8I --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2157
+E     - [pid=2157][err] [2157:2171:1201/220707.580062:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2157][err] [2157:2157:1201/220707.580922:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2157][err] [2157:2157:1201/220707.580927:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2157] <gracefully close start>
+E     - [pid=2157] <kill>
+E     - [pid=2157] <will force kill>
+E     - [pid=2157] <process did exit: exitCode=1, signal=null>
+E     - [pid=2157] starting temporary directories cleanup
+E     - [pid=2157] finished temporary directories cleanup
+E     - [pid=2157] <gracefully close end>
+________ ERROR at setup of test_unsaved_routing_priorities[management] _________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-e2dLuC --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2191
+E     - [pid=2191][err] [2191:2205:1201/220708.280013:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2191][err] [2191:2191:1201/220708.280714:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2191][err] [2191:2191:1201/220708.280720:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2191] <gracefully close start>
+E     - [pid=2191] <kill>
+E     - [pid=2191] <will force kill>
+E     - [pid=2191] <process did exit: exitCode=1, signal=null>
+E     - [pid=2191] starting temporary directories cleanup
+E     - [pid=2191] finished temporary directories cleanup
+E     - [pid=2191] <gracefully close end>
+_________ ERROR at setup of test_unsaved_routing_priorities[physical] __________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-NRWAtQ --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2225
+E     - [pid=2225][err] [2225:2239:1201/220708.949266:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2225][err] [2225:2225:1201/220708.950059:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2225][err] [2225:2225:1201/220708.950065:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2225] <gracefully close start>
+E     - [pid=2225] <kill>
+E     - [pid=2225] <will force kill>
+E     - [pid=2225] <process did exit: exitCode=1, signal=null>
+E     - [pid=2225] starting temporary directories cleanup
+E     - [pid=2225] finished temporary directories cleanup
+E     - [pid=2225] <gracefully close end>
+__________ ERROR at setup of test_try_wireless_and_revert[management] __________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-rODEro --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2265
+E     - [pid=2265][err] [2265:2279:1201/220709.595274:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2265][err] [2265:2265:1201/220709.596035:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2265][err] [2265:2265:1201/220709.596041:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2265] <gracefully close start>
+E     - [pid=2265] <kill>
+E     - [pid=2265] <will force kill>
+E     - [pid=2265] <process did exit: exitCode=1, signal=null>
+E     - [pid=2265] starting temporary directories cleanup
+E     - [pid=2265] finished temporary directories cleanup
+E     - [pid=2265] <gracefully close end>
+___________ ERROR at setup of test_try_wireless_and_revert[physical] ___________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-iYeB4V --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2523
+E     - [pid=2523][err] [2523:2537:1201/220710.258796:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2523][err] [2523:2523:1201/220710.259619:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2523][err] [2523:2523:1201/220710.259625:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2523] <gracefully close start>
+E     - [pid=2523] <kill>
+E     - [pid=2523] <will force kill>
+E     - [pid=2523] <process did exit: exitCode=1, signal=null>
+E     - [pid=2523] starting temporary directories cleanup
+E     - [pid=2523] finished temporary directories cleanup
+E     - [pid=2523] <gracefully close end>
+________ ERROR at setup of test_unconfirmed_dns_rolls_back[management] _________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-oW3CD6 --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2567
+E     - [pid=2567][err] [2567:2581:1201/220710.961795:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2567][err] [2567:2567:1201/220710.962502:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2567][err] [2567:2567:1201/220710.962508:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2567] <gracefully close start>
+E     - [pid=2567] <kill>
+E     - [pid=2567] <will force kill>
+E     - [pid=2567] <process did exit: exitCode=1, signal=null>
+E     - [pid=2567] starting temporary directories cleanup
+E     - [pid=2567] finished temporary directories cleanup
+E     - [pid=2567] <gracefully close end>
+_________ ERROR at setup of test_unconfirmed_dns_rolls_back[physical] __________
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-Zb4xCN --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2607
+E     - [pid=2607][err] [2607:2621:1201/220711.680701:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2607][err] [2607:2607:1201/220711.681711:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2607][err] [2607:2607:1201/220711.681717:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2607] <gracefully close start>
+E     - [pid=2607] <kill>
+E     - [pid=2607] <will force kill>
+E     - [pid=2607] <process did exit: exitCode=1, signal=null>
+E     - [pid=2607] starting temporary directories cleanup
+E     - [pid=2607] finished temporary directories cleanup
+E     - [pid=2607] <gracefully close end>
+_ ERROR at setup of test_next_administrator_sees_confirmed_dns_address[management] _
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-HN68PM --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2641
+E     - [pid=2641][err] [2641:2655:1201/220712.513914:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2641][err] [2641:2641:1201/220712.514779:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2641][err] [2641:2641:1201/220712.514785:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2641] <gracefully close start>
+E     - [pid=2641] <kill>
+E     - [pid=2641] <will force kill>
+E     - [pid=2641] <process did exit: exitCode=1, signal=null>
+E     - [pid=2641] starting temporary directories cleanup
+E     - [pid=2641] finished temporary directories cleanup
+E     - [pid=2641] <gracefully close end>
+_ ERROR at setup of test_next_administrator_sees_confirmed_dns_address[physical] _
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-ZCfJPV --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2681
+E     - [pid=2681][err] [2681:2695:1201/220713.247711:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2681][err] [2681:2681:1201/220713.248641:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2681][err] [2681:2681:1201/220713.248648:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2681] <gracefully close start>
+E     - [pid=2681] <kill>
+E     - [pid=2681] <will force kill>
+E     - [pid=2681] <process did exit: exitCode=1, signal=null>
+E     - [pid=2681] starting temporary directories cleanup
+E     - [pid=2681] finished temporary directories cleanup
+E     - [pid=2681] <gracefully close end>
+___ ERROR at setup of test_discard_then_revert_a_dns_destination[management] ___
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-hLdxgD --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2715
+E     - [pid=2715][err] [2715:2729:1201/220713.904801:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2715][err] [2715:2715:1201/220713.905686:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2715][err] [2715:2715:1201/220713.905691:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2715] <gracefully close start>
+E     - [pid=2715] <kill>
+E     - [pid=2715] <will force kill>
+E     - [pid=2715] <process did exit: exitCode=1, signal=null>
+E     - [pid=2715] starting temporary directories cleanup
+E     - [pid=2715] finished temporary directories cleanup
+E     - [pid=2715] <gracefully close end>
+____ ERROR at setup of test_discard_then_revert_a_dns_destination[physical] ____
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-meDZ1F --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=2749
+E     - [pid=2749][err] [2749:2763:1201/220714.676763:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=2749][err] [2749:2749:1201/220714.677607:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=2749][err] [2749:2749:1201/220714.677615:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=2749] <gracefully close start>
+E     - [pid=2749] <kill>
+E     - [pid=2749] <will force kill>
+E     - [pid=2749] <process did exit: exitCode=1, signal=null>
+E     - [pid=2749] starting temporary directories cleanup
+E     - [pid=2749] finished temporary directories cleanup
+E     - [pid=2749] <gracefully close end>
+_ ERROR at setup of test_persistence_check_detects_missed_dns_confirmation[management] _
+harness/fixtures.py:108: in router
+    ui.open_sign_in_page()
+harness/webui.py:58: in open_sign_in_page
+    self.browser = self.launch()
+                   ^^^^^^^^^^^^^
+harness/browser.py:14: in launch_chromium
+    return browser_type.launch(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/playwright/sync_api/_generated.py:14566: in launch
+    self._sync(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_browser_type.py:97: in launch
+    await self._channel.send(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/usr/local/lib/python3.12/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+E   Browser logs:
+E   
+E   ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+E   ║ Looks like you launched a headed browser without having a XServer running.                     ║
+E   ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+E   ║                                                                                                ║
+E   ║ <3 Playwright Team                                                                             ║
+E   ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+E   Call log:
+E     - <launching> /opt/browsers/chromium-1208/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --host-resolver-rules=MAP esp32s3-b8f862fad64c.devices.veikalis.lt 192.168.50.233 --no-proxy-server --ignore-certificate-errors-spki-list=VQl39E6OHYniDOQpjje1k9BqjnvonJqhODPzCjP5ueo= --user-data-dir=/tmp/playwright_chromiumdev_profile-MeCoZ9 --remote-debugging-pipe --no-startup-window
+E     - <launched> pid=3005
+E     - [pid=3005][err] [3005:3019:1201/220715.368142:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+E     - [pid=3005][err] [3005:3005:1201/220715.368998:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:256] Missing X server or $DISPLAY
+E     - [pid=3005][err] [3005:3005:1201/220715.369004:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.
+E     - [pid=3005] <gracefully close start>
+E     - [pid=3005] <kill>
+E     - [pid=3005] <will force kill>
+E     - [pid=3005] <process did exit: exitCode=1, signal=null>
+E     - [pid=3005] starting temporary directories cleanup
+E     - [pid=3005] finished temporary directories cleanup
+E     - [pid=3005] <gracefully close end>
+---- generated xml file: /workspaces/QA-Automation/results/latest/junit.xml ----
+=========================== short test summary info ============================
+ERROR router_tests/test_00_bench.py::test_commissioned_service_path[management]
+ERROR router_tests/test_00_bench.py::test_commissioned_service_path[physical]
+ERROR router_tests/test_01_factory_defaults.py::test_restore_factory_defaults
+ERROR router_tests/test_02_ethernet_lan.py::test_ethernet_lan_routes_through_wifi
+ERROR router_tests/test_03_cable_failover.py::test_cable_failover_and_return
+ERROR router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[management]
+ERROR router_tests/test_04_active_connection.py::test_unsaved_routing_priorities[physical]
+ERROR router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[management]
+ERROR router_tests/test_05_wireless_trial.py::test_try_wireless_and_revert[physical]
+ERROR router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[management]
+ERROR router_tests/test_06_timeout_rollback.py::test_unconfirmed_dns_rolls_back[physical]
+ERROR router_tests/test_07_confirmed_dns_handover.py::test_next_administrator_sees_confirmed_dns_address[management]
+ERROR router_tests/test_07_confirmed_dns_handover.py::test_next_administrator_sees_confirmed_dns_address[physical]
+ERROR router_tests/test_08_dns_trial.py::test_discard_then_revert_a_dns_destination[management]
+ERROR router_tests/test_08_dns_trial.py::test_discard_then_revert_a_dns_destination[physical]
+ERROR router_tests/examples/test_missed_dns_confirmation.py::test_persistence_check_detects_missed_dns_confirmation[management]
+============================= 16 errors in 11.41s ==============================

@@ -1,0 +1,7 @@
+{"t": 0.786, "utc": "2026-11-29T23:09:16.179042+00:00", "scope": "physical", "case": "setup", "event": "management_path", "link": "ethernet", "ip": "192.168.50.233", "ap_lan": "192.168.4.1", "wifi_wan": "10.42.73.195"}
+{"t": 0.962, "utc": "2026-11-29T23:09:16.354479+00:00", "scope": "physical", "case": "setup", "event": "hotspot_association", "matched_wifi_wan": true}
+{"t": 1.666, "utc": "2026-11-29T23:09:17.059001+00:00", "scope": "physical", "case": "setup", "event": "firmware", "version": "a37878516b4b10817af707156b496c386f9fa3ba-dirty", "bank": "A"}
+{"t": 1.761, "utc": "2026-11-29T23:09:17.153757+00:00", "scope": "physical", "case": "setup", "event": "endpoint_self_checks", "labels": ["A", "B"]}
+{"t": 8.958, "utc": "2026-11-29T23:09:24.350765+00:00", "scope": "physical", "case": "setup", "event": "real_browser_login", "trust": "verified_leaf_key"}
+{"t": 10.55, "utc": "2026-11-29T23:09:25.943105+00:00", "scope": "physical", "case": "setup", "event": "blocked", "reason": "No physical AP client adapter configured"}
+{"t": 10.86, "utc": "2026-11-29T23:09:26.252726+00:00", "scope": "physical", "case": "setup", "event": "status", "uptime_seconds": 74, "state": "idle", "transaction_id": 2906320122, "confirm_remaining": 0, "boot_low": 31544.415918858, "boot_high": 31547.317528616, "boot": 31545.866723737003, "when": 31621.317531796}

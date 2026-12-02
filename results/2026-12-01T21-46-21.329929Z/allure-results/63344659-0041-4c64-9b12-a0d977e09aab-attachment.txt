@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/QA-Automation
+configfile: pytest.ini
+plugins: allure-pytest-2.15.3
+collecting ... collected 11 items
+
+router_tests/test_01_factory_defaults.py::test_restore_factory_defaults SKIPPED [  9%]
+router_tests/test_02_ethernet_lan.py::test_ethernet_lan_routes_through_wifi SKIPPED [ 18%]
+router_tests/test_03_cable_failover.py::test_cable_failover_and_return 

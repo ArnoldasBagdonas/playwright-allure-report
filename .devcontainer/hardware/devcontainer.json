@@ -1,0 +1,37 @@
+{
+  "name": "EDGE Router End-to-End testing (hardware)",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "../.."
+  },
+  "remoteUser": "qa",
+  "runArgs": [
+    "--init",
+    "--shm-size=1g",
+    "--network=host",
+    "--device=${localEnv:EDGE_QA_USB}:/dev/edge-router",
+    "--group-add=${localEnv:EDGE_QA_USB_GID}"
+  ],
+  "mounts": [
+    "source=${localEnv:EDGE_QA_BENCH},target=/bench,type=bind",
+    "source=${localEnv:EDGE_QA_CREDENTIALS},target=/run/edge-qa-login,type=bind,readonly"
+  ],
+  "postStartCommand": [
+    "make",
+    "-C",
+    "${containerWorkspaceFolder}",
+    "viewer"
+  ],
+  "portsAttributes": {
+    "6080-6089": {
+      "label": "EDGE Router local viewer",
+      "onAutoForward": "ignore"
+    }
+  },
+  "remoteEnv": {
+    "ROUTER_BROWSER": "live",
+    "DISPLAY": ":93",
+    "XAUTHORITY": "/home/qa/.router-viewer/Xauthority",
+    "EDGE_QA_HOST_WORKSPACE": "${localWorkspaceFolder}"
+  }
+}

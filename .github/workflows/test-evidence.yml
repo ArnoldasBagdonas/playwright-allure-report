@@ -1,0 +1,79 @@
+name: EDGE Router End-to-End testing
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      bench_scope:
+        description: Optional private hardware run
+        type: choice
+        default: none
+        options: [none, management, physical]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: make check
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: evidence-unit
+          path: |
+            results/harness/*/run.json
+            results/harness/*/junit.xml
+          if-no-files-found: error
+          retention-days: 7
+
+  bench:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.bench_scope != 'none' &&
+      github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: [self-hosted, linux, edge-router]
+    concurrency:
+      group: edge-router-hardware
+      cancel-in-progress: false
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install the pinned Allure CLI
+        run: |
+          scripts/install-allure.sh "$RUNNER_TEMP/allure-cli"
+          echo "$RUNNER_TEMP/allure-cli/bin" >> "$GITHUB_PATH"
+      - name: Run EDGE Router journeys and publish the Allure report
+        env:
+          EDGE_QA_PROFILE: ${{ vars.EDGE_BENCH_PROFILE }}
+          BENCH_PYTHON: ${{ vars.EDGE_BENCH_PYTHON }}
+          EDGE_QA_VISUAL_REFERENCE: ${{ vars.EDGE_VISUAL_REFERENCE }}
+          ROUTER_BROWSER: headless
+          PYTEST_ADDOPTS: --router-scope=${{ inputs.bench_scope }}
+        run: |
+          test -r "$EDGE_QA_PROFILE"
+          test -x "$BENCH_PYTHON"
+          "$BENCH_PYTHON" -m scripts.journey_report
+      - id: publish
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: edge-router-report
+          path: results/latest/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Link the report from the job summary
+        if: ${{ !cancelled() && steps.publish.outputs.artifact-url }}
+        env:
+          REPORT_URL: ${{ steps.publish.outputs.artifact-url }}
+        run: echo "[Download the EDGE Router End-to-End testing report]($REPORT_URL)" >> "$GITHUB_STEP_SUMMARY"
