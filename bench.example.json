@@ -1,20 +1,35 @@
 {
-  "management_ip": "192.0.2.20",
-  "mdns_hostname": "edge-router.local",
-  "baseline_file": "bench.baseline.json",
-  "management_link": "ethernet",
-  "certificate_name": "edge.lab.example",
-  "credentials_file": "/private/edge-router-login.txt",
-  "ip_entry": false,
-  "dns_name": "qa-service.home.arpa",
-  "addresses": {"A": "192.0.2.10", "B": "198.51.100.1"},
-  "port": 17443,
-  "usb_port": "/dev/serial/by-id/your-board",
-  "hotspot_interface": "ap0",
-  "peer": {
-    "ssh": "qa@bench-peer",
-    "interface": "wlan0",
-    "dns": "192.168.4.1",
-    "bssid": "02:00:00:00:00:01"
+  "dut": {
+    "management": {
+      "router_link": "ethernet",
+      "tls_server_name": "edge.lab.example",
+      "browser_entry": "hostname",
+      "connect_ipv4": "192.0.2.20"
+    },
+    "serial_device": "/dev/edge-router",
+    "expected_state_file": "expected-dut-state.json"
+  },
+  "test_service": {
+    "dns_record_name": "qa-service.home.arpa",
+    "https_listeners": {
+      "port": 17443,
+      "bind_ipv4": {
+        "primary": "192.0.2.10",
+        "alternate": "198.51.100.1"
+      }
+    }
+  },
+  "wifi_uplink": {
+    "bench_ap_interface": "ap0"
+  },
+  "dut_ap_client": {
+    "wifi_interface": "wlan0",
+    "dns_and_gateway_ipv4": "192.168.4.1",
+    "expected_dut_ap_bssid": "02:00:00:00:00:01",
+    "ssh_target": "qa@bench-peer"
+  },
+  "firmware_update": {
+    "starting_release_directory": "firmware/A",
+    "target_release_directory": "firmware/B"
   }
 }

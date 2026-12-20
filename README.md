@@ -6,17 +6,22 @@ For the product behavior behind these journeys, see the *EDGE Router user manual
 
 ## Quick start
 
-1. **Clone the repository** on your Linux workstation and open it in VS Code.
+1. **Clone the repository** on Ubuntu or in your Ubuntu WSL 2 distribution.
 
    ```sh
    git clone git@github.com:ArnoldasBagdonas/playwright-allure-report.git
    cd playwright-allure-report
-   code .
    ```
 
    For HTTPS access, use `https://github.com/ArnoldasBagdonas/playwright-allure-report.git` as the clone URL. For an existing commissioned checkout, open that checkout directly to reuse its private bench settings.
 
-2. **Open the devcontainer.** Install Docker and the recommended **Dev Containers** VS Code extension. On a fresh workstation, complete the [first-time bench setup](#first-time-bench-setup) before opening the container for a hardware run. In the Command Palette, choose **Dev Containers: Reopen in Container** and select **EDGE Router End-to-End testing**. If the checkout already has an older container, choose **Dev Containers: Rebuild and Reopen in Container** to install the viewer. Python, Chromium and Allure run inside the container.
+2. **Open the devcontainer.** Install Docker Engine with Compose 2.24.4 or newer and the VS Code **Dev Containers** extension. Complete the [first-time bench setup](#first-time-bench-setup) for a hardware run. From the host terminal, run:
+
+   ```sh
+   make devcontainer
+   ```
+
+   On Ubuntu and Windows, the launcher lists removable USB dongles and asks which to pass through before opening VS Code. Press **Enter** to approve or **n** to skip each device. On Windows, use an Ubuntu WSL 2 distribution with Docker Engine and the VS Code **WSL** extension, and install **usbipd-win** on Windows. The launcher uses the default WSL distribution unless `EDGE_QA_WSL_DISTRO` specifies another one. Windows may ask for administrator approval to share a selected dongle. The launcher runs on VS Code’s bundled JavaScript runtime. Python, Chromium and Allure run inside the container.
 
 3. **Open the live viewer.** Run this in the VS Code devcontainer terminal.
 
@@ -34,13 +39,13 @@ For the product behavior behind these journeys, see the *EDGE Router user manual
 
    In live mode, Make first checks the desktop connection and prints its URL. Follow the numbered actions in the terminal and the matching browser window in the viewer. During the walk-away scenario the window closes on purpose. The Ethernet observer continues recording the router’s countdown and reboot. The browser reopens for a fresh sign-in.
 
-5. **Open the results.** Open the **EDGE Router End-to-End testing report** file link printed by Make, or open [results/latest/index.html](results/latest/index.html) in a browser on the host. In **Suites → EDGE Router → User journeys**, select a case and expand **Execution → Test body**. Open a numbered screenshot such as **1.2** to see the actual page at that point.
+5. **Open the results.** Open the **EDGE Router End-to-End testing report** file link printed by Make, or open `results/latest/index.html` in a browser on the host. In **Suites → EDGE Router → User journeys**, select a case and expand **Execution → Test body**. Open a numbered screenshot such as **1.2** to see the actual page at that point.
 
    The combined report includes a deliberate missed-confirmation case. When the router rolls back as designed, its persistence assertion fails and Make returns a nonzero status after publishing the report and snapshot. Hardware-dependent cases identify missing equipment in their skip reasons.
 
 ## What the report looks like
 
-**Run overview.** Of 16 cases, five passed, two failed and nine were skipped. One failure demonstrates what happens when an administrator skips confirmation.
+**Run overview.** In the example run shown here, of 16 cases, five passed, two failed and nine were skipped. One failure demonstrates what happens when an administrator skips confirmation.
 
 ![Allure overview showing 5 passed, 2 failed and 9 skipped EDGE Router cases](docs/images/allure-overview.png)
 
@@ -62,20 +67,21 @@ For the product behavior behind these journeys, see the *EDGE Router user manual
 | `results/latest/pytest.log`, `junit.xml`, `run.json` | Console output, machine-readable verdicts, UTC start time, Git revision and measured firmware identity when available. |
 | `results/latest/allure-results/` | Native Allure inputs and attachments for this run. |
 | `results/<UTC-start-timestamp>/` | Independent copy of the complete bundle, for example `results/2026-12-01T19-39-41.235183Z/`. |
-| `results/harness/` | Offline harness results from `make check`. |
+| `results/harness/` | Offline harness results from `make test-harness`. |
 
-Each `make report` clears `results/latest/` and publishes a new snapshot when report generation finishes. Zip the entire `latest/` directory and send the archive. The recipient can extract it anywhere and open `index.html` offline. To retain a reviewed run in Git, stage `results/latest/` explicitly. Timestamped snapshot directories are ignored. Raw evidence can show network addresses and device identifiers, so review the bundle before publishing it.
+Each `make report` clears `results/latest/` and publishes a new snapshot when report generation finishes. Zip the entire `latest/` directory and send the archive. The recipient can extract it anywhere and open `index.html` offline. The generated report and timestamped snapshots are ignored by Git. Raw evidence can show network addresses and device identifiers, so review the bundle before publishing it.
 
 For a visual regression run, set `EDGE_QA_VISUAL_REFERENCE` to a reviewed snapshot’s `visual-candidates/` directory inside the container. Use the same browser build and scope. A mismatch attaches the reviewed image and pixel diff to the relevant step.
 
-## Other commands
+## Make commands
 
-| Command | Purpose |
-| --- | --- |
-| `make check` | Run the offline Python and browser checks for the harness. |
-| `ROUTER_BROWSER=headless make report` | Run the router report without displaying Chromium. CI uses this mode. |
-| `make clear` | Clear the current latest bundle. Previous snapshots and dated research records stay available. |
-| `make report-all` | Run the offline harness checks, then publish one report for the router journeys. |
+| Command | Where to run it | Purpose |
+| --- | --- | --- |
+| `make devcontainer` | Host | Approve USB devices and open the QA devcontainer. |
+| `make viewer` | Devcontainer | Start the desktop viewer and print its URL. |
+| `make report` | Devcontainer | Run the router tests with the live Chromium viewer and generate an Allure report. |
+| `make report-headless` | Devcontainer | Run the same router tests and generate an Allure report without opening the viewer. Uses the same physical bench. |
+| `make test-harness` | Devcontainer | Test the Python harness and its browser helpers offline. No router is needed. |
 
 ## First-time bench setup
 
@@ -84,49 +90,73 @@ For a visual regression run, set `EDGE_QA_VISUAL_REFERENCE` to a reviewed snapsh
 
 **Connections.** Keep the router’s Ethernet port on the management network and attach its USB serial port to the workstation for firmware identification and independent reboot. For hotspot preflight, start the workstation’s hotspot, connect the router’s Wi-Fi WAN to it, and configure two distinct HTTPS endpoint addresses on host interfaces. The devcontainer shares the Linux host network. Keep the workstation’s normal upstream available.
 
-**Private profile.** Copy the [bench profile example](bench.example.json) to a private bench directory as `bench.local.json`. Set the management IP, link name and TLS certificate name for your router. For mDNS discovery, set `management_ip` to `null` and supply the unit’s advertised `mdns_hostname`. Configure the real hotspot interface, endpoint addresses and an unused test DNS name. Point `credentials_file` to a private text file containing separate `Username: …` and `Password: …` lines. Use container-visible paths for credentials and any private management CA.
+**Private profile.** Copy the [bench profile example](bench.example.json) to `.bench/bench.json`. In `dut.management`, set `connect_ipv4` to the router management address or use `discover_mdns_hostname` for the router’s advertised mDNS name. Set `router_link` to the management link and `tls_server_name` to the name on the router certificate. Set `browser_entry` to `hostname` or `ipv4` to choose the address shown in Chromium. Set `dut.serial_device` to the adapter path inside the container.
 
-**Container access.** Create `.devcontainer/compose.local.yaml` before reopening or rebuilding in VS Code. Replace the example paths, serial device and group ID with your workstation’s values. Use `stat -c '%g' /dev/ttyACM0` to read the device’s group ID.
+The harness adds `test_service.dns_record_name` to the router temporarily in the DNS journeys. `test_service.https_listeners.bind_ipv4` and `port` identify the two HTTPS destinations hosted by the bench. Set `wifi_uplink.bench_ap_interface` to the bench’s Wi-Fi access point interface when testing Wi-Fi uplink. Create `.bench/router-login.txt` with separate `Username: …` and `Password: …` lines and restrict its permissions to `0600`. The `.bench/` directory is Git-ignored. Use a container-visible path for any private management CA.
 
-```yaml
-services:
-  qa:
-    devices:
-      - /dev/ttyACM0:/dev/edge-router
-    group_add: ["20"]
-    environment:
-      EDGE_QA_PROFILE: /bench/bench.local.json
-    volumes:
-      - /absolute/private/bench:/bench
-      - /absolute/private/login.txt:/run/edge-qa-login:ro
-```
+For a bench using Ethernet management only, set `"management_only": true` in its private profile. `make report` records physical cases and the hotspot preflight as skipped with their equipment reasons. Set it to `false` when the physical bench and its access point are ready.
 
-For this mapping, set `usb_port` to `/dev/edge-router`, `state_dir` to `/bench` and `credentials_file` to `/run/edge-qa-login` in the profile. Keep the real profile, credentials and baseline private.
+**Container access.** Run `make devcontainer` from the host and approve the ESP32 serial adapter. The launcher writes the ignored `.devcontainer/compose.local.yaml` override with the approved devices and the read-only login mount at `/run/edge-qa-login`. The harness uses `.bench/bench.json` by default. Keep the bench profile, login, and expected DUT state private.
 
-**Bench baseline.** With the commissioned router idle, use its existing firmware measurement record to create a named baseline from the devcontainer terminal. The command checks the running bank, version and active partition hashes and records the public settings digest. The [baseline example](bench.baseline.example.json) illustrates the fields with dummy hashes.
+**Expected DUT state.** With the commissioned router idle, use its verified firmware measurement record to create a named reference from the devcontainer terminal. The generated file records the firmware version, active bank, kernel and root filesystem hashes, settings fingerprint, and the hash of the source firmware measurement record. Create it when commissioning a release or configuration. Each hardware test checks this reference during setup.
 
 ```sh
-python -m harness.baseline --bench "$EDGE_QA_PROFILE" \
-  --firmware-record /bench/firmware-measurement.json \
-  --name commissioned-lab --output /bench/bench.baseline.json
+python -m scripts.harness.baseline --bench .bench/bench.json \
+  --firmware-record .bench/firmware-measurement.json \
+  --name commissioned-lab --output .bench/expected-dut-state.json
 ```
 
-Set `baseline_file` to the generated filename. When the firmware changes, keep the previous reference and create a new named one. Run one hardware journey at a time on the same unit.
+Set `dut.expected_state_file` to the generated filename, relative to the bench profile. Keep previous references when commissioning a different firmware release. Store a verified flash record as `.bench/flashed.json` when available. Run one hardware journey at a time on the same unit.
 
-**Physical scope.** For DNS acceptance, configure `peer` with an independent AP client, its Wi-Fi interface and BSSID, and the router AP as its DNS server. The client must reach both HTTPS endpoints through the router. For dual-WAN routing, put the receiver where it can distinguish both WAN source addresses. Supply optional equipment in `journeys.local.json` beside the profile. Wired LAN, cable failover and factory-reset journeys respectively need an isolated Ethernet segment, controllable cable or port, and a checked flash backup with a restore procedure. Pytest records the reason when required equipment is missing. [Router fixtures](harness/fixtures.py)
+**Firmware update journeys.** Put the commissioned release’s `firmware-update.bin` and `build-manifest.json` in `.bench/firmware/A/` and the target release’s matching files in `.bench/firmware/B/`. A and B label the release inputs. The expected state supplies the starting bank, and the test derives the target bank from it. Commissioning carries forward `firmware.update_package_sha256` when the verified measurement record identifies the exact starting update package. The firmware cases are skipped if either release is missing or the expected state lacks that package hash.
+
+The cases exercise explicit rollback and confirmation through the router UI. Teardown rolls back a pending target trial or reinstalls the verified starting release after confirmation. It checks the original bank, version, partition hashes and settings before clearing the recovery marker. A retained marker stops later hardware cases until the bench has been recovered.
+
+**Physical scope.** For DNS acceptance, configure `dut_ap_client` with the independent client’s Wi-Fi interface, the DUT access point’s BSSID, and the router AP’s DNS and gateway address. The client must reach both HTTPS endpoints through the router. For dual-WAN routing, put the receiver where it can distinguish both WAN source addresses. Supply optional equipment in `journeys.local.json` beside the profile. Wired LAN, cable failover and factory-reset journeys respectively need an isolated Ethernet segment, controllable cable or port, and a checked flash backup with a restore procedure. Pytest records the reason when required equipment is missing. [Router fixtures](scripts/harness/fixtures.py)
 
 </details>
 
-## Where to find the code
+## Repository layout
 
-| Location | Purpose |
-| --- | --- |
-| [router_tests/](router_tests/) | Numbered operator scenarios and the live failure example. |
-| [harness/](harness/) | [Router](harness/router.py), [Web UI](harness/webui.py), [client](harness/client.py) and [receiver](harness/receiver.py) actors, with [pytest setup and teardown](harness/fixtures.py). |
-| [harness_tests/](harness_tests/) | Checks of the automation, including screenshot comparisons, receiver receipts and report generation. |
-| [docs/](docs/) | Each numbered scenario has a Markdown file with the same name as its Python test. The same directory holds the product manual and report previews. |
-| [scripts/](scripts/) | Report runner and Allure installation. |
-| [.devcontainer/](.devcontainer/) and [.vscode/](.vscode/) | Container, live viewer, extension recommendations and pytest discovery. |
+```text
+playwright-allure-report/
+├── .devcontainer/
+│   ├── devcontainer.json       # VS Code launch configuration
+│   ├── devcontainer.cjs        # Host launcher and USB approval
+│   ├── Dockerfile
+│   ├── requirements.txt       # Pinned Python dependencies installed in the image
+│   ├── compose.yaml            # Base container service
+│   ├── compose.local.yaml      # Generated USB and login mounts, ignored
+│   ├── install-allure.sh       # Installs the pinned Allure CLI in the devcontainer image
+│   └── start-viewer.sh
+├── scripts/
+│   ├── run_dut_tests.py        # Runs DUT tests and publishes the Allure report
+│   ├── harness/                # Shared router, browser, serial, and evidence code
+│   └── harness_tests/          # Offline tests of the harness
+├── dut_tests/
+│   ├── conftest.py             # Device test fixtures and evidence hooks
+│   ├── test_00_bench.py        # Bench preflight
+│   ├── test_01_…               # Device scenarios
+│   ├── test_09_firmware_update.py  # Firmware trial rollback and confirmation
+│   └── examples/              # Intentional missed-confirmation demonstration
+├── .bench/                     # Ignored private bench inputs and records
+│   ├── bench.json              # Local bench profile
+│   ├── router-login.txt        # Router credentials
+│   ├── expected-dut-state.json # Generated reference selected by the profile
+│   ├── flashed.json            # Verified flash record, when available
+│   └── firmware/
+│       ├── A/                  # Starting release package and manifest
+│       └── B/                  # Target update package and manifest
+├── docs/                       # Scenario documentation and router manual
+├── results/                    # Generated reports and run snapshots, ignored
+├── bench.example.json          # Tracked bench template
+├── conftest.py                 # Shared pytest setup
+├── pytest.ini
+├── Makefile
+└── README.md
+```
+
+DUT means device under test.
 
 Use the `router` fixture for device actions and independent status observations, and `webui` for administrator actions such as `webui.dns.set_record_address(...)`. The `client` sends traffic and the `receiver` records which destination accepted it.
 
@@ -145,4 +175,5 @@ To write a new router journey, follow the [discard routing changes scenario](doc
 | [6. Let a settings trial expire](docs/test_06_timeout_rollback.md) | Change the DNS destination and close the browser. The independent observer measures the device deadline and reboot. Reconnect and verify the original destination. |
 | [7. When an administrator confirms a DNS change, the next administrator sees the new address after reboot](docs/test_07_confirmed_dns_handover.md) | Confirm the new service address, restart independently, then open a fresh session and compare the published DNS row with the deployment target. Physical scope checks the client and receiver during trial and after restart. |
 | [8. Preview a DNS change and restore the original service](docs/test_08_dns_trial.md) | Sample traffic across an unsaved edit and discard, then apply a trial and explicitly revert before the deadline. |
+| [9. Apply and decide an A/B firmware trial](docs/test_09_firmware_update.md) | Upload the target release, verify it boots in trial mode, then roll back or confirm and verify the resulting release. |
 | [Missed DNS confirmation demonstration](docs/examples/test_missed_dns_confirmation.md) | Skip confirmation and sign in after automatic rollback. Compare the published DNS row with the intended address in the same report as the confirmed case. |

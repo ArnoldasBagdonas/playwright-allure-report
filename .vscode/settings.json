@@ -2,8 +2,8 @@
   "workbench.browser.openLocalhostLinks": true,
   "python.testing.pytestEnabled": true,
   "python.testing.pytestArgs": [
-    "router_tests",
-    "harness_tests"
+    "dut_tests",
+    "scripts/harness_tests"
   ],
   "files.exclude": {
     "artifacts": true,

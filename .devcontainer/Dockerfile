@@ -1,8 +1,8 @@
 FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/browsers
-COPY requirements.txt /tmp/qa-requirements.txt
+COPY .devcontainer/requirements.txt /tmp/qa-requirements.txt
 COPY --chmod=755 .devcontainer/start-viewer.sh /usr/local/bin/router-viewer
-COPY scripts/install-allure.sh /tmp/install-allure.sh
+COPY .devcontainer/install-allure.sh /tmp/install-allure.sh
 RUN apt-get update && apt-get install -y --no-install-recommends \
         make ca-certificates curl openssl git iproute2 iputils-ping iw dnsutils openssh-client \
         tigervnc-standalone-server novnc websockify xauth x11-utils xfonts-base openbox util-linux \

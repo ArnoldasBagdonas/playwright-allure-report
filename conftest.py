@@ -15,7 +15,7 @@ def pytest_addoption(parser):
     # Existing direct pytest commands may still pass this flag. All router journeys now emit Allure results.
     parser.addoption("--router-report", action="store_true", help="Compatibility flag for router report runs")
     parser.addoption("--chromium-executable", help="Optional Chromium executable for offline browser tests")
-    parser.addoption("--bench", default=os.environ.get("EDGE_QA_PROFILE", "bench.local.json"))
+    parser.addoption("--bench", default=os.environ.get("EDGE_QA_PROFILE", str(Path(__file__).resolve().parent / ".bench/bench.json")))
     parser.addoption("--output-dir", default="results/manual")
     parser.addoption("--bundle-started", type=datetime.fromisoformat,
                      help="Write directly to --output-dir for the report run started at this ISO timestamp")
@@ -23,21 +23,31 @@ def pytest_addoption(parser):
     parser.addoption("--bench-trace", action="store_true", help="Keep private post-login browser traces")
 
 
+def resolve_test_selection(root, requested):
+    dut = root / "dut_tests"
+    offline = root / "scripts" / "harness_tests"
+    for old, current in (("router_tests", dut), ("harness_tests", offline)):
+        previous = root / old
+        if requested.is_relative_to(previous):
+            requested = current / requested.relative_to(previous)
+            break
+    old_root = root / "tests"
+    if requested.is_relative_to(old_root) and requested.suffix == ".py":
+        relative = requested.relative_to(old_root)
+        requested = offline / requested.name if relative.parts[0] in {"unit", "browser"} else dut / relative
+    if requested == offline / "test_journey_report.py":
+        requested = offline / "test_run_dut_tests.py"
+    return requested
+
+
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
     # Previously saved Test Explorer node IDs can still select individual scenarios.
     for index, selection in enumerate(config.args):
         filename, separator, test_id = selection.partition("::")
-        requested = Path(filename).resolve()
-        old_root = config.rootpath / "tests"
-        router_root = config.rootpath / "router_tests"
-        if requested.is_relative_to(old_root) and requested.suffix == ".py":
-            relative = requested.relative_to(old_root)
-            if relative.parts[0] in {"unit", "browser"}:
-                requested = config.rootpath / "harness_tests" / requested.name
-            else:
-                requested = router_root / relative
-        if requested.is_file():
+        original = Path(filename).resolve()
+        requested = resolve_test_selection(config.rootpath, original)
+        if requested.is_file() or (requested != original and requested.is_dir()):
             config.args[index] = str(requested) + separator + test_id
     if config.option.collectonly or config.option.help or config.option.version:
         return

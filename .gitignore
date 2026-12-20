@@ -9,6 +9,7 @@ allure-results/
 allure-report/
 
 .devcontainer/compose.local.yaml
+.devcontainer/compose.usb.yaml
 journeys.local.json
 
 /.bench/
