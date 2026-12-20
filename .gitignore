@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 bench.local.json
 artifacts/
+results/
 bench.baseline.json
 allure-results/
 allure-report/
