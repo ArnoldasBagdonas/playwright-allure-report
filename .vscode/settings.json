@@ -4,10 +4,5 @@
   "python.testing.pytestArgs": [
     "dut_tests",
     "scripts/harness_tests"
-  ],
-  "files.exclude": {
-    "artifacts": true,
-    "**/__pycache__": true,
-    "**/.pytest_cache": true
-  }
+  ]
 }

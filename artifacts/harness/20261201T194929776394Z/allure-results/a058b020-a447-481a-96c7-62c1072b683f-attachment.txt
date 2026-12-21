@@ -1,1 +1,0 @@
-Cleared artifacts/journey-reports
