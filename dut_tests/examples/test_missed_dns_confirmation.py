@@ -89,6 +89,7 @@ def test_persistence_check_detects_missed_dns_confirmation(router, webui):
         logging.getLogger(__name__).info(observation)
         allure.attach(observation, name="Expected and published IPv4 address",
                       attachment_type=allure.attachment_type.TEXT)
+        assert published_address == original_address, "Automatic rollback did not restore the previous DNS address"
         assert published_address == new_address, f"Missed confirmation demonstration — {observation}"
 
     if webui.observer.reference_dir:

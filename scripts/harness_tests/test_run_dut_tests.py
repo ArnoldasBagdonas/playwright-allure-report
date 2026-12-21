@@ -2,9 +2,11 @@
 from datetime import datetime
 import json
 import sys
+from unittest.mock import Mock
 
 
 from scripts import run_dut_tests
+from scripts.harness.baseline import lock_device
 
 
 def test_failed_pytest_still_publishes_allure_and_keeps_log(tmp_path, monkeypatch, capsys):
@@ -38,7 +40,8 @@ def test_failed_pytest_still_publishes_allure_and_keeps_log(tmp_path, monkeypatc
     printed = capsys.readouterr().out.splitlines()
     assert exit_status == 1
     assert not stale.exists()
-    assert "dut_tests/examples/test_missed_dns_confirmation.py" in run_dut_tests.dut_targets()
+    assert run_dut_tests.FAILURE_DEMO not in run_dut_tests.dut_targets()
+    assert run_dut_tests.dut_targets(failure_demo=True) == [run_dut_tests.FAILURE_DEMO]
     assert all("harness_tests" not in path for path in run_dut_tests.dut_targets())
     assert (latest / "pytest.log").read_text().strip() == "deliberately failed check"
     assert (latest / "index.html").is_file()
@@ -65,7 +68,7 @@ def test_replacing_latest_can_compare_with_its_previous_screenshots(tmp_path, mo
     monkeypatch.setattr(run_dut_tests, "ROOT", tmp_path)
     monkeypatch.setenv("EDGE_QA_VISUAL_REFERENCE", str(selected))
     monkeypatch.setenv("EDGE_QA_HOST_WORKSPACE", str(tmp_path))
-    monkeypatch.setattr(run_dut_tests, "dut_targets", lambda: [])
+    monkeypatch.setattr(run_dut_tests, "dut_targets", lambda **kwargs: [])
     observed = {}
 
     def record_inputs(run, targets, started, reference):
@@ -97,3 +100,36 @@ def test_full_session_log_is_available_from_each_allure_case(tmp_path):
         assert attachment["name"] == "Complete pytest session log"
         assert attachment["type"] == "text/plain"
         assert (output / attachment["source"]).read_text() == "live console output"
+
+
+def test_recovery_block_preserves_previous_report_without_starting_tests(tmp_path, monkeypatch, capsys):
+    profile = tmp_path / "bench profile.json"
+    config = {"certificate_name": "router.example", "state_dir": str(tmp_path)}
+    profile.write_text(json.dumps(config))
+    with lock_device(profile, config) as marker:
+        marker.write_text(json.dumps({"operation": "routing priorities", "before": "commissioned"}))
+    output = tmp_path / "results"
+    latest = output / "latest"
+    latest.mkdir(parents=True)
+    report = latest / "index.html"
+    report.write_text("last completed report")
+    monkeypatch.setattr(run_dut_tests, "OUTPUT", output)
+    monkeypatch.setenv("EDGE_QA_PROFILE", str(profile))
+    monkeypatch.setenv("ROUTER_BROWSER", "live")
+    start_viewer = Mock()
+    run_tests = Mock()
+    monkeypatch.setattr(run_dut_tests.subprocess, "run", start_viewer)
+    monkeypatch.setattr(run_dut_tests, "run_suite", run_tests)
+
+    status = run_dut_tests.run_or_clean(False)
+
+    error = capsys.readouterr().err
+    assert status != 0
+    assert error.count("Bench recovery required") == 1
+    assert str(marker) in error
+    assert "make recover-bench EDGE_QA_PROFILE='" in error
+    assert report.read_text() == "last completed report"
+    assert list(output.iterdir()) == [latest]
+    assert marker.exists()
+    start_viewer.assert_not_called()
+    run_tests.assert_not_called()

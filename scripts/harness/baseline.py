@@ -6,9 +6,17 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import re
+from shlex import quote
 
 from .bench_profile import read_bench_profile
 from .serial_control import active_image_fingerprints
+
+
+DEFAULT_BENCH_PROFILE = Path(__file__).resolve().parents[2] / ".bench/bench.json"
+
+
+class BenchBlocked(RuntimeError):
+    """The bench cannot safely start or continue a test run."""
 
 
 def digest(value):
@@ -24,8 +32,49 @@ def lock_device(profile, config):
     state_dir.mkdir(parents=True, exist_ok=True)
     identity = hashlib.sha256(config["certificate_name"].lower().encode()).hexdigest()[:24]
     with (state_dir / (identity + ".lock")).open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as failure:
+            raise BenchBlocked("Bench busy. Wait for the active run to finish, then retry.") from failure
         yield state_dir / (identity + ".recovery.json")
+
+
+def describe_recovery_operation(record):
+    if isinstance(record, dict):
+        if record.get("operation"):
+            return record["operation"]
+        if record.get("name") and "dns_hash" in record:
+            return f"DNS test record {record['name']}"
+    return "Unknown operation"
+
+
+def require_recovered_bench(profile, marker):
+    if marker.exists():
+        try:
+            operation = describe_recovery_operation(json.loads(marker.read_text()))
+        except (OSError, ValueError):
+            operation = "Unavailable (recovery marker could not be read)"
+        command = "make recover-bench"
+        if profile != DEFAULT_BENCH_PROFILE:
+            command += f" EDGE_QA_PROFILE={quote(str(profile))}"
+        raise BenchBlocked(
+            f"Bench recovery required. Router tests stopped.\n"
+            f"Recorded operation: {operation}\n"
+            f"Recovery marker: {marker}\n"
+            f"In the devcontainer, run {command} to see which check is blocking recovery."
+        )
+
+
+def check_bench(profile):
+    profile = profile.resolve()
+    if not profile.is_file():
+        return
+    try:
+        config = read_bench_profile(profile)
+        with lock_device(profile, config) as marker:
+            require_recovered_bench(profile, marker)
+    except (OSError, ValueError, KeyError) as problem:
+        raise BenchBlocked(f"Cannot check bench profile {profile}. {problem}") from problem
 
 
 def read_reference(profile, config):

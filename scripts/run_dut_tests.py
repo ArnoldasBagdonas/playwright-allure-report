@@ -13,9 +13,12 @@ import sys
 import tempfile
 from uuid import uuid4
 
+from .harness.baseline import BenchBlocked, DEFAULT_BENCH_PROFILE, check_bench
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results"
 REPORT_TITLE = "EDGE Router End-to-End testing report"
+FAILURE_DEMO = "dut_tests/examples/test_missed_dns_confirmation.py"
 
 
 def attach_session_log(results, log):
@@ -35,7 +38,9 @@ def attach_session_log(results, log):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--clean", action="store_true")
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--clean", action="store_true")
+    actions.add_argument("--failure-demo", action="store_true", help="Report only the deliberate DNS failure example")
     args = parser.parse_args()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     # The lock lives outside the report tree so cleaning cannot unlink an active lock.
@@ -45,14 +50,16 @@ def main():
         except BlockingIOError:
             print("A report or cleanup is already running in this checkout.", file=sys.stderr)
             return 2
-        return run_or_clean(args.clean)
+        return run_or_clean(args.clean, failure_demo=args.failure_demo)
 
 
-def dut_targets():
+def dut_targets(*, failure_demo=False):
+    if failure_demo:
+        return [FAILURE_DEMO]
     tests = sorted((ROOT / "dut_tests").glob("test_*.py"))
     if not tests:
         raise RuntimeError("No router journeys found")
-    return [*(str(path) for path in tests), "dut_tests/examples/test_missed_dns_confirmation.py"]
+    return [str(path) for path in tests]
 
 
 def run_suite(run, targets, started, reference):
@@ -63,6 +70,8 @@ def run_suite(run, targets, started, reference):
                *targets,
                "--alluredir", str(results), "--output-dir", str(run),
                "--bundle-started", started.isoformat()]
+    if FAILURE_DEMO in targets:
+        command.extend(["-m", "failure_demonstration"])
     if reference is not None:
         command.extend(["--visual-reference", str(reference)])
     with (run / "pytest.log").open("w") as log:
@@ -74,7 +83,7 @@ def run_suite(run, targets, started, reference):
                 log.flush()
             status = proc.wait()
     attach_session_log(results, run / "pytest.log")
-    if "dut_tests/examples/test_missed_dns_confirmation.py" in targets:
+    if FAILURE_DEMO in targets:
         (results / "categories.json").write_text(json.dumps([{
             "name": "Intentional missed-confirmation demonstration", "matchedStatuses": ["failed"],
             "messageRegex": "(?s).*Missed confirmation demonstration.*"}]))
@@ -130,18 +139,29 @@ def clear_latest(run):
         shutil.rmtree(run)
 
 
-def run_or_clean(clean):
+def run_or_clean(clean, *, failure_demo=False):
     run = OUTPUT / "latest"
     if clean:
         clear_latest(run)
         print("Cleared results/latest")
         return 0
 
+    try:
+        check_bench(Path(os.getenv("EDGE_QA_PROFILE", DEFAULT_BENCH_PROFILE)))
+    except BenchBlocked as blocked:
+        print(blocked, file=sys.stderr)
+        return 2
+
+    if os.getenv("ROUTER_BROWSER") == "live":
+        viewer = subprocess.run([str(ROOT / ".devcontainer/start-viewer.sh")], cwd=ROOT, check=False)
+        if viewer.returncode:
+            return viewer.returncode
+
     started = datetime.now(timezone.utc)
     snapshot = OUTPUT / started.strftime("%Y-%m-%dT%H-%M-%S.%fZ")
     if snapshot.exists():
         raise FileExistsError(snapshot)
-    targets = dut_targets()
+    targets = dut_targets(failure_demo=failure_demo)
     selected = os.getenv("EDGE_QA_VISUAL_REFERENCE")
     reference = Path(selected).resolve() if selected else None
     OUTPUT.mkdir(parents=True, exist_ok=True)

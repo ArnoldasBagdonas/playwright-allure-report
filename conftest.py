@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from scripts.harness.baseline import BenchBlocked, DEFAULT_BENCH_PROFILE, check_bench
+
 
 def pytest_addoption(parser):
     parser.addoption("--router-scope", "--scope", dest="router_scope", choices=("management", "physical"),
@@ -15,7 +17,7 @@ def pytest_addoption(parser):
     # Existing direct pytest commands may still pass this flag. All router journeys now emit Allure results.
     parser.addoption("--router-report", action="store_true", help="Compatibility flag for router report runs")
     parser.addoption("--chromium-executable", help="Optional Chromium executable for offline browser tests")
-    parser.addoption("--bench", default=os.environ.get("EDGE_QA_PROFILE", str(Path(__file__).resolve().parent / ".bench/bench.json")))
+    parser.addoption("--bench", default=os.environ.get("EDGE_QA_PROFILE", str(DEFAULT_BENCH_PROFILE)))
     parser.addoption("--output-dir", default="results/manual")
     parser.addoption("--bundle-started", type=datetime.fromisoformat,
                      help="Write directly to --output-dir for the report run started at this ISO timestamp")
@@ -84,6 +86,15 @@ def pytest_collection_modifyitems(config, items):
             selected.append(item)
     items[:] = selected
     config.hook.pytest_deselected(items=deselected)
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtestloop(session):
+    if not session.config.option.collectonly and any("router" in item.fixturenames for item in session.items):
+        try:
+            check_bench(Path(session.config.getoption("--bench")))
+        except BenchBlocked as blocked:
+            pytest.exit(str(blocked), returncode=pytest.ExitCode.USAGE_ERROR)
 
 
 def pytest_collection_finish(session):

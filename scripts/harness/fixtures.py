@@ -13,7 +13,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 from .browser import launch_chromium
-from .baseline import digest, lock_device, read_reference
+from .baseline import BenchBlocked, digest, lock_device, read_reference, require_recovered_bench
 from .bench import RunEvidence, attach_observation, run_equipment
 from .bench_profile import read_bench_profile
 from .firmware import FirmwareRelease, FirmwareUpdate, verify_expected_firmware
@@ -85,9 +85,11 @@ def router(request, bench_scope, bench_profile):
     evidence = RunEvidence(request.config.edge_run / "events.jsonl", bench_scope)
     evidence.case, evidence.nodeid = request.node.originalname or request.node.name, request.node.nodeid
     with ExitStack() as stack:
-        marker = stack.enter_context(lock_device(profile, config))
-        if marker.exists():
-            raise RuntimeError("An interrupted run owns the device; inspect the saved recovery marker")
+        try:
+            marker = stack.enter_context(lock_device(profile, config))
+            require_recovered_bench(profile, marker)
+        except BenchBlocked as blocked:
+            pytest.exit(str(blocked), returncode=pytest.ExitCode.USAGE_ERROR)
         pw = stack.enter_context(sync_playwright())
 
         def open_ui(settings, transport, ui=None):

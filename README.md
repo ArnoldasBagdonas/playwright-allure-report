@@ -37,11 +37,11 @@ For the product behavior behind these journeys, see the *EDGE Router user manual
    make report
    ```
 
-   In live mode, Make first checks the desktop connection and prints its URL. Follow the numbered actions in the terminal and the matching browser window in the viewer. During the walk-away scenario the window closes on purpose. The Ethernet observer continues recording the router’s countdown and reboot. The browser reopens for a fresh sign-in.
+   After the bench check, live mode checks the desktop connection and prints its URL. Follow the numbered actions in the terminal and the matching browser window in the viewer. During the walk-away scenario the window closes on purpose. The Ethernet observer continues recording the router’s countdown and reboot. The browser reopens for a fresh sign-in.
 
-5. **Open the results.** Open the **EDGE Router End-to-End testing report** file link printed by Make, or open `results/latest/index.html` in a browser on the host. In **Suites → EDGE Router → User journeys**, select a case and expand **Execution → Test body**. Open a numbered screenshot such as **1.2** to see the actual page at that point.
+5. **Open the results.** In the Dev Container Explorer, right-click `results/latest/index.html` and choose **Open in Integrated Browser**. Enable `workbench.browser.enableRemoteProxy` and set `workbench.browser.dataStorage` to `default` for direct remote-file previews. If VS Code reports that the file is outside a trusted folder, run **Workspaces: Manage Workspace Trust** in the Dev Container window and trust this project folder, then reopen the report from Explorer. The host browser can also open the **EDGE Router End-to-End testing report** file link printed by Make. [VS Code integrated browser](https://code.visualstudio.com/docs/debugtest/integrated-browser#_open-remote-html-files)
 
-   The combined report includes a deliberate missed-confirmation case. When the router rolls back as designed, its persistence assertion fails and Make returns a nonzero status after publishing the report and snapshot. Hardware-dependent cases identify missing equipment in their skip reasons.
+   In **Suites → EDGE Router → User journeys**, select a case and expand **Execution → Test body**. Open a numbered screenshot such as **1.2** to see the actual page at that point. Hardware-dependent cases identify missing equipment in their skip reasons.
 
 ## What the report looks like
 
@@ -82,6 +82,14 @@ For a visual regression run, set `EDGE_QA_VISUAL_REFERENCE` to a reviewed snapsh
 | `make report` | Devcontainer | Run the router tests with the live Chromium viewer and generate an Allure report. |
 | `make report-headless` | Devcontainer | Run the same router tests and generate an Allure report without opening the viewer. Uses the same physical bench. |
 | `make test-harness` | Devcontainer | Test the Python harness and its browser helpers offline. No router is needed. |
+
+## When a run is blocked for recovery
+
+Journeys that change the DUT set a recovery marker before the change and clear it after verifying restoration. If a run is interrupted or teardown cannot verify restoration, the marker stays in place. The next report stops before opening the viewer or starting pytest. The terminal prints **Bench recovery required**, the recorded operation, marker path and recovery command. The previous report stays available. If a marker is left during a suite, pytest stops before running another case that reaches the bench.
+
+Run `make recover-bench` to check the management link, idle settings, firmware version and active bank against the commissioned reference, and read the kernel and root filesystem hashes over USB. It archives the active marker only after those checks pass. If a check fails, the marker stays in place and the terminal identifies what to inspect. For an unconfirmed settings trial, check the router Overview and wait for automatic rollback before retrying. The command verifies the installed state without writing settings or firmware.
+
+If recovery reports a leftover DNS test record, sign in to the DUT at the management address printed in the error. In **DNS**, select **Remove** next to that record, then select **Save and reboot**. Sign in again and select **Keep these settings** before retrying recovery.
 
 ## First-time bench setup
 
@@ -176,4 +184,4 @@ To write a new router journey, follow the [discard routing changes scenario](doc
 | [7. When an administrator confirms a DNS change, the next administrator sees the new address after reboot](docs/test_07_confirmed_dns_handover.md) | Confirm the new service address, restart independently, then open a fresh session and compare the published DNS row with the deployment target. Physical scope checks the client and receiver during trial and after restart. |
 | [8. Preview a DNS change and restore the original service](docs/test_08_dns_trial.md) | Sample traffic across an unsaved edit and discard, then apply a trial and explicitly revert before the deadline. |
 | [9. Apply and decide an A/B firmware trial](docs/test_09_firmware_update.md) | Upload the target release, verify it boots in trial mode, then roll back or confirm and verify the resulting release. |
-| [Missed DNS confirmation demonstration](docs/examples/test_missed_dns_confirmation.md) | Skip confirmation and sign in after automatic rollback. Compare the published DNS row with the intended address in the same report as the confirmed case. |
+| [Missed DNS confirmation demonstration](docs/examples/test_missed_dns_confirmation.md) | Skip confirmation and sign in after automatic rollback. The example shows the persistence assertion failing after verified rollback. |

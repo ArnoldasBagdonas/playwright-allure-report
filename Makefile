@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := report
-.PHONY: devcontainer viewer report report-headless report-failure test-harness
+.PHONY: devcontainer viewer report report-headless test-harness recover-bench
 
 ifeq ($(OS),Windows_NT)
 devcontainer: SHELL := cmd.exe
@@ -31,13 +31,15 @@ viewer:
 ifeq ($(ROUTER_BROWSER),live)
 export DISPLAY := :93
 export XAUTHORITY := $(HOME)/.router-viewer/Xauthority
-report report-failure: viewer
 endif
 
 report-headless: private override export ROUTER_BROWSER := headless
 
-report report-headless report-failure:
+report report-headless:
 	@python -m scripts.run_dut_tests
 
 test-harness:
 	@ROUTER_BROWSER=headless python -m pytest -v scripts/harness_tests --output-dir results/harness
+
+recover-bench:
+	@python -m scripts.harness.recovery
