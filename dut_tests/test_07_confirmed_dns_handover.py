@@ -45,7 +45,7 @@ def test_next_administrator_sees_confirmed_dns_address(router, webui, client, re
         assert webui.dns.read_published_address(hostname) == new_address
         assert router.observer.read_dns_address(hostname) == new_address
         if router.physical:
-            request = client.send_dns_service_request()
+            request = client.send_dns_service_request(after_reboot=True)
             peer = router.config["peer"]
             assert request.get("transport_error") is None
             assert request.get("bssid") == peer["bssid"].lower()
@@ -110,7 +110,7 @@ def test_next_administrator_sees_confirmed_dns_address(router, webui, client, re
         assert not webui.is_draft_visible()
         assert router.observer.read_dns_address(hostname) == new_address
         if router.physical:
-            request = client.send_dns_service_request()
+            request = client.send_dns_service_request(after_reboot=True)
             peer = router.config["peer"]
             assert request.get("transport_error") is None
             assert request.get("bssid") == peer["bssid"].lower()

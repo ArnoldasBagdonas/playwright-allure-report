@@ -8,7 +8,7 @@ import ssl
 import threading
 import time
 
-from .endpoints import HttpsEndpoints
+from .endpoints import HttpsEndpoints, endpoint_tls, receiver_server
 
 
 class ReceiverObserver:
@@ -43,8 +43,22 @@ class Receiver:
     def __init__(self):
         self.observer = ReceiverObserver()
 
-    def start_dns_listeners(self, config, directory, resources):
-        return HttpsEndpoints(config, directory, resources, on_receipt=self.observer.record_response)
+    def start_dns_listeners(self, config, directory, resources, *, labels=("A", "B")):
+        return HttpsEndpoints(config, directory, resources, on_receipt=self.observer.record_response, labels=labels)
+
+
+    def start_local_readings(self, config, directory, resources):
+        address = config["addresses"]["A"]
+        name = config["dns_name"]
+        tls, cert = endpoint_tls(directory, name)
+        server = receiver_server((address, 0), ReadingHandler, config.get("receiver_interface"))
+        resources.callback(server.server_close)
+        server.socket = tls.wrap_socket(server.socket, server_side=True)
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        resources.callback(worker.join)
+        resources.callback(server.shutdown)
+        return {"address": address, "port": server.server_port, "tls_name": name, "ca_file": str(cert)}
 
 
 class ReadingHandler(BaseHTTPRequestHandler):

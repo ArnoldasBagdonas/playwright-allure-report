@@ -5,7 +5,7 @@ from unittest.mock import Mock, call
 
 import pytest
 
-from scripts.harness.firmware import FirmwareRelease, FirmwareUpdate
+from scripts.harness.firmware import FirmwareLoginRejected, FirmwareRelease, FirmwareUpdate
 from scripts.harness.fixtures import commissioned_change
 
 
@@ -93,3 +93,46 @@ def test_failed_firmware_teardown_keeps_the_recovery_marker(tmp_path):
         "operation": "firmware update", "before": "measured-settings", "active_bank": "B",
     }
     router.web_ui.administration.decide_firmware_trial.assert_not_called()
+
+
+def test_upload_that_returns_to_idle_stops_with_a_specific_error():
+    router = Mock(reference={"active_bank": "A"})
+    router.management.read_response.return_value = {"http_status": 200, "body": {"state": "idle"}}
+    update = FirmwareUpdate(router, Mock(version="starting"), Mock(version="target"))
+
+    with pytest.raises(RuntimeError, match="upload ended before the target bank entered a trial"):
+        update.join_trial(update.target, update.target_bank)
+
+    router.web_ui.sign_in.assert_not_called()
+
+
+def test_upload_progress_is_reported_until_the_expected_bank_boots(monkeypatch, caplog):
+    router = Mock(reference={"active_bank": "A"})
+    update = FirmwareUpdate(router, Mock(version="starting"), Mock(version="target"))
+    states = [
+        {"state": "uploading", "uploaded": 32768, "total": 65536},
+        {"state": "trial", "active_bank": "B", "version": "target"},
+    ]
+    router.management.read_response.side_effect = [{"http_status": 200, "body": state} for state in states]
+    monkeypatch.setattr("scripts.harness.firmware.time.sleep", Mock())
+
+    with caplog.at_level("INFO", logger="scripts.harness.firmware"):
+        result = update.join_trial(update.target, update.target_bank)
+
+    assert result == states[-1]
+    assert "Firmware upload: 32,768 of 65,536 bytes" in caplog.text
+    router.web_ui.sign_in.assert_called_once_with()
+
+
+def test_unconfirmed_firmware_that_rejects_login_restores_the_original_bank(monkeypatch):
+    router = Mock(reference={"active_bank": "A"})
+    update = FirmwareUpdate(router, Mock(version="starting"), Mock(version="target"))
+    update.wait = Mock(side_effect=[FirmwareLoginRejected("rejected"), {"state": "idle", "active_bank": "A"}])
+    verify = Mock()
+    monkeypatch.setattr("scripts.harness.firmware.verify_expected_firmware", verify)
+
+    update.restore()
+
+    router.reboot.assert_called_once_with()
+    update.wait.assert_called_with(("idle",), bank="A", version="starting", recovering=True)
+    verify.assert_called_once_with(router)

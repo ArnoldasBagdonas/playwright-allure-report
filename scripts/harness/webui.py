@@ -240,9 +240,15 @@ class WifiPage(RouterPage):
 
 
 class DiagnosticsPage(RouterPage):
-    def read_device_id(self):
-        label = self.ui.page.locator("#system-info dt").filter(has_text="Factory device ID")
+    def _read_system_info(self, name):
+        label = self.ui.page.locator("#system-info").get_by_text(name, exact=True)
         return label.locator("..").locator("dd").inner_text()
+
+    def read_device_id(self):
+        return self._read_system_info("Factory device ID")
+
+    def read_linux_kernel(self):
+        return self._read_system_info("Linux kernel")
 
 
 class AdministrationPage(RouterPage):

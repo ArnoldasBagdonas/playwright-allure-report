@@ -4,6 +4,7 @@ import json
 import re
 import secrets
 import shlex
+import socket
 import ssl
 import subprocess
 import sys
@@ -34,28 +35,49 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+def endpoint_tls(directory, name):
+    if not re.fullmatch(r"[a-z0-9.-]+", name):
+        raise ValueError("Invalid bench DNS name")
+    cert, key = directory / "endpoint.crt", directory / "endpoint.key"
+    subprocess.run(["openssl", "req", "-new", "-x509", "-newkey", "rsa:2048", "-nodes",
+                    "-days", "1", "-subj", "/CN=" + name, "-addext", "subjectAltName=DNS:" + name,
+                    "-keyout", str(key), "-out", str(cert)], check=True, capture_output=True)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(cert, key)
+    return context, cert
+
+
+def receiver_server(address, handler, interface=None):
+    if not interface:
+        return ThreadingHTTPServer(address, handler)
+    server = ThreadingHTTPServer(address, handler, bind_and_activate=False)
+    try:
+        server.socket.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE, interface.encode() + b"\0")
+        server.server_bind()
+        server.server_activate()
+    except BaseException:
+        server.server_close()
+        raise
+    return server
+
+
 class HttpsEndpoints:
-    def __init__(self, config, temp, stack, on_receipt=None):
+    def __init__(self, config, temp, stack, on_receipt=None, *, labels=("A", "B")):
         self.on_receipt = on_receipt
         self.self_checks = {}
         self.config = config
         self.receipts = {}
         self.lock = threading.Lock()
         name = config["dns_name"]
-        if not re.fullmatch(r"[a-z0-9.-]+", name):
-            raise ValueError("Invalid bench DNS name")
-        cert, key = temp / "endpoint.crt", temp / "endpoint.key"
-        subprocess.run(["openssl", "req", "-new", "-x509", "-newkey", "rsa:2048", "-nodes",
-                        "-days", "1", "-subj", "/CN=" + name, "-addext", "subjectAltName=DNS:" + name,
-                        "-keyout", str(key), "-out", str(cert)], check=True, capture_output=True)
+        interface = config.get("receiver_interface")
+        ctx, cert = endpoint_tls(temp, name)
         self.ca = cert.read_text()
-        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        ctx.load_cert_chain(cert, key)
-        if set(config["addresses"]) != {"A", "B"} or len(set(config["addresses"].values())) != 2:
-            raise ValueError("Two distinct local endpoint addresses are required")
-        for label, ip in config["addresses"].items():
+        addresses = {label: config["addresses"][label] for label in labels}
+        if len(set(addresses.values())) != len(addresses):
+            raise ValueError("The HTTPS listeners require distinct local addresses")
+        for label, ip in addresses.items():
             try:
-                server = ThreadingHTTPServer((ip, config["port"]), Handler)
+                server = receiver_server((ip, config["port"]), Handler, interface)
             except OSError as error:
                 if error.errno != errno.EADDRNOTAVAIL:
                     raise
@@ -72,7 +94,8 @@ class HttpsEndpoints:
             stack.callback(server.shutdown)
             nonce = secrets.token_hex(16)
             self.receipts[nonce] = None
-            check = subprocess.run(["curl", "-sS", "--noproxy", "*", "--max-time", "5",
+            binding = ["--interface", interface] if interface else []
+            check = subprocess.run(["curl", "-sS", "--noproxy", "*", "--max-time", "5", *binding,
                                   "--cacert", str(cert), "--resolve", f"{name}:{config['port']}:{ip}",
                                   f"https://{name}:{config['port']}/probe/{nonce}"],
                                   capture_output=True)

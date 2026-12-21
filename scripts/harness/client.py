@@ -114,8 +114,18 @@ class NetworkClient:
     def open_session(self):
         return TrafficClient(self.router.traffic.spec, self.router.receiver.observer.record_response)
 
-    def send_dns_service_request(self):
+    def send_dns_service_request(self, *, after_reboot=False):
         result = self.router.endpoints.collect_client_receipt()
+        if after_reboot and self.router.config.get("receiver_interface"):
+            deadline = time.monotonic() + 40
+            while time.monotonic() < deadline and (
+                result.get("transport_error") in {"TimeoutError", "ConnectionRefusedError", "CalledProcessError"}
+                or ("bssid" in result and result["bssid"] is None)
+            ):
+                # A ready management page can precede usable wireless forwarding after boot.
+                attach_observation("Physical client attempt during link recovery", result)
+                time.sleep(2)
+                result = self.router.endpoints.collect_client_receipt()
         attach_observation("Physical client and receiver receipt", result)
         return result
 

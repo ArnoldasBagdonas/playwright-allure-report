@@ -25,6 +25,7 @@ def test_failed_pytest_still_publishes_allure_and_keeps_log(tmp_path, monkeypatc
     monkeypatch.setenv("EDGE_QA_HOST_WORKSPACE", str(tmp_path))
     monkeypatch.setattr(sys, "executable", str(python))
     monkeypatch.setattr(run_dut_tests, "ROOT", tmp_path)
+    monkeypatch.setenv("EDGE_QA_PROFILE", str(tmp_path / "bench.json"))
     output = tmp_path / "results"
     monkeypatch.setattr(run_dut_tests, "OUTPUT", output)
 
@@ -66,6 +67,7 @@ def test_replacing_latest_can_compare_with_its_previous_screenshots(tmp_path, mo
     (selected / "dns.png").write_bytes(b"reviewed pixels")
     monkeypatch.setattr(run_dut_tests, "OUTPUT", output)
     monkeypatch.setattr(run_dut_tests, "ROOT", tmp_path)
+    monkeypatch.setenv("EDGE_QA_PROFILE", str(tmp_path / "bench.json"))
     monkeypatch.setenv("EDGE_QA_VISUAL_REFERENCE", str(selected))
     monkeypatch.setenv("EDGE_QA_HOST_WORKSPACE", str(tmp_path))
     monkeypatch.setattr(run_dut_tests, "dut_targets", lambda **kwargs: [])

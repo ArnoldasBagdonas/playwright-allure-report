@@ -15,18 +15,29 @@
       "port": 17443,
       "bind_ipv4": {
         "primary": "192.0.2.10",
-        "alternate": "198.51.100.1"
+        "alternate": "198.51.100.10"
+      },
+      "isolated_receiver": {
+        "ethernet_interface": "enx001122334455",
+        "direct_ethernet": {
+          "host_ipv4": "192.0.2.1/24",
+          "receiver_ipv4": "192.0.2.10"
+        }
       }
     }
   },
   "wifi_uplink": {
-    "bench_ap_interface": "ap0"
+    "bench_ap_interface": "wlx001122334466",
+    "ssid": "EDGE-QA-DEV-example",
+    "bench_ap_ipv4": "198.51.100.1/24",
+    "dhcp_range": "198.51.100.100,198.51.100.149"
   },
   "dut_ap_client": {
-    "wifi_interface": "wlan0",
-    "dns_and_gateway_ipv4": "192.168.4.1",
+    "wifi_interface": "wlx001122334477",
+    "ssid": "EDGE-QA-DUT-example",
     "expected_dut_ap_bssid": "02:00:00:00:00:01",
-    "ssh_target": "qa@bench-peer"
+    "dns_and_gateway_ipv4": "192.168.4.1",
+    "bind_to_interface": true
   },
   "firmware_update": {
     "starting_release_directory": "firmware/A",

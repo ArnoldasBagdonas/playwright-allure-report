@@ -13,6 +13,7 @@ const configFile = '.devcontainer/devcontainer.json';
 const localConfig = '.devcontainer/compose.local.yaml';
 const loginFile = '.bench/router-login.txt';
 const loginTarget = '/run/edge-qa-login';
+const wifiCredentials = '.bench/wifi-credentials.json';
 const workspace = '/workspaces/playwright-allure-report';
 const usbRoot = '/sys/bus/usb/devices';
 const usbSlot = /^\d+-\d+(\.\d+)*$/;
@@ -25,11 +26,11 @@ function windowsText(buffer) {
         : buffer.toString('utf8').replace(/^\uFEFF/, '').trim();
 }
 
-function run(args, { env = process.env, stream = false, missing = false } = {}) {
+function run(args, { env = process.env, stream = false, missing = false, input } = {}) {
     const [program, ...parameters] = args;
     const result = spawnSync(program, parameters, {
-        cwd: checkout, env, windowsHide: true,
-        stdio: stream ? 'inherit' : ['ignore', 'pipe', 'pipe'],
+        cwd: checkout, env, input, windowsHide: true,
+        stdio: stream ? 'inherit' : [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'],
         timeout: stream ? undefined : 45_000,
     });
     if (result.error) throw new Error(`${program}: ${result.error.message}`);
@@ -291,6 +292,189 @@ function loginMount() {
         read_only: true, bind: { create_host_path: false } };
 }
 
+function qaContainers(host, all = false) {
+    return host.docker(['ps', all ? '-aq' : '-q', '--filter', `label=devcontainer.local_folder=${host.root}`,
+        '--filter', 'label=com.docker.compose.service=qa']).split('\n').filter(Boolean);
+}
+
+function hasActiveDutTests(host, id) {
+    return /python\S*\s+-m\s+(pytest|scripts\.(run_dut_tests|journey_report))\b/
+        .test(host.docker(['top', id, '-eo', 'pid,args']));
+}
+
+function addBenchWifiProfile(host, role) {
+    const keyfile = host.exec(['nmcli', '--offline', 'connection', 'add', 'type', 'wifi', 'ifname', role.interface,
+        'con-name', role.name, 'autoconnect', 'yes', 'connection.autoconnect-retries', '0',
+        'ssid', role.ssid, 'mode', role.mode, 'ipv6.method', 'disabled',
+        '802-11-wireless.cloned-mac-address', 'permanent', 'wifi-sec.key-mgmt', 'wpa-psk', ...role.ip]);
+    // A runtime NetworkManager profile keeps the key available to reconnect after DUT reboots.
+    // Send it over stdin and D-Bus, away from shell arguments and connection files in the checkout.
+    const addUnsavedProfile = `
+import json
+import sys
+import gi
+
+gi.require_version("NM", "1.0")
+from gi.repository import Gio, GLib, NM
+
+data = json.load(sys.stdin)
+keyfile = GLib.KeyFile.new()
+keyfile.load_from_data(data["keyfile"], len(data["keyfile"].encode()), GLib.KeyFileFlags.NONE)
+profile = NM.keyfile_read(keyfile, "/", NM.KeyfileHandlerFlags.NONE)
+profile.get_setting_wireless_security().set_property("psk", data["passphrase"])
+bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+bus.call_sync("org.freedesktop.NetworkManager", "/org/freedesktop/NetworkManager/Settings",
+              "org.freedesktop.NetworkManager.Settings", "AddConnectionUnsaved",
+              GLib.Variant.new_tuple(profile.to_dbus(NM.ConnectionSerializationFlags.ALL)),
+              GLib.VariantType.new("(o)"), Gio.DBusCallFlags.NONE, 15000, None)
+`;
+    host.exec(['/usr/bin/python3', '-c', addUnsavedProfile],
+        { input: JSON.stringify({ keyfile, passphrase: role.key }) });
+}
+
+function configureBenchReceivers(host, receiver, wifi, wirelessAddress) {
+    // Bind both receiver sockets within this VRF so the client sees their replies as remote traffic.
+    const vrf = 'edgeqa-rx';
+    const prefixLength = wifi.bench_ap_ipv4.split('/')[1];
+    const ethernet = receiver.ethernet_interface;
+    const direct = receiver.direct_ethernet;
+    const wiredAddress = direct ? ['manual', 'ipv4.addresses', `${direct.receiver_ipv4}/${direct.host_ipv4.split('/')[1]}`]
+        : ['auto', 'ipv4.ignore-auto-dns', 'yes'];
+    const profiles = [
+        { name: 'edge-qa-receiver-vrf', device: vrf, type: 'vrf',
+          settings: ['table', '7341', 'ipv4.method', 'disabled'] },
+        { name: 'edge-qa-receiver-ethernet', device: 'edgeqa-rxa', type: 'macvlan',
+          settings: ['dev', ethernet, 'mode', 'bridge', 'connection.controller', vrf, 'connection.port-type', 'vrf',
+              'ipv4.method', ...wiredAddress, 'ipv4.never-default', 'yes'] },
+        { name: 'edge-qa-receiver-wifi', device: 'edgeqa-rxb', type: 'macvlan',
+          settings: ['dev', wifi.bench_ap_interface, 'mode', 'bridge', 'connection.controller', vrf, 'connection.port-type', 'vrf',
+              'ipv4.method', 'manual', 'ipv4.addresses', `${wirelessAddress}/${prefixLength}`, 'ipv4.never-default', 'yes'] },
+    ];
+    if (direct) {
+        const name = 'edge-qa-direct-ethernet';
+        const activeEthernet = host.exec(['nmcli', '-g', 'GENERAL.CONNECTION', 'device', 'show', ethernet]);
+        if (activeEthernet && activeEthernet !== '--' && activeEthernet !== name) {
+            throw new Error(`The dedicated Ethernet interface ${ethernet} is already in use by ${activeEthernet}.`);
+        }
+        profiles.unshift({ name, device: ethernet, type: '802-3-ethernet',
+            settings: ['ipv4.method', 'manual', 'ipv4.addresses', direct.host_ipv4, 'ipv4.never-default', 'yes',
+                'connection.autoconnect-priority', '50'] });
+    }
+    const names = host.exec(['nmcli', '-t', '--escape', 'no', '-f', 'NAME', 'connection', 'show']).split('\n');
+    const active = host.exec(['nmcli', '-t', '--escape', 'no', '-f', 'NAME', 'connection', 'show', '--active']).split('\n');
+    for (const profile of profiles) {
+        if (names.includes(profile.name)) {
+            const recorded = host.exec(['nmcli', '-g', 'connection.interface-name,connection.type', 'connection', 'show', 'id', profile.name]);
+            if (recorded !== `${profile.device}\n${profile.type}`) throw new Error(`NetworkManager profile ${profile.name} belongs to another device.`);
+        } else {
+            host.exec(['nmcli', 'connection', 'add', 'save', 'no', 'type', profile.type, 'ifname', profile.device,
+                'con-name', profile.name, 'ipv6.method', 'disabled', ...profile.settings]);
+        }
+        if (!active.includes(profile.name)) host.exec(['nmcli', '--wait', '35', 'connection', 'up', 'id', profile.name]);
+    }
+}
+
+function configureBenchWifi(host, io, approved, { reconnect = false } = {}) {
+    const profilePath = path.join(checkout, '.bench/bench.json');
+    if (!fs.existsSync(profilePath)) return;
+    const profile = JSON.parse(fs.readFileSync(profilePath, 'utf8'));
+    const uplink = profile.wifi_uplink;
+    const peer = profile.dut_ap_client;
+    if (!uplink?.ssid || !peer?.ssid || !peer.bind_to_interface) return;
+    const credentialsPath = path.join(checkout, wifiCredentials);
+    if (!fs.existsSync(credentialsPath)) {
+        console.log(`Bench Wi-Fi setup needs private WPA2 credentials in ${wifiCredentials}.`);
+        return;
+    }
+    const credentials = fs.statSync(credentialsPath);
+    if (!credentials.isFile() || (process.platform !== 'win32' && credentials.mode & 0o077)) {
+        throw new Error(`Restrict ${wifiCredentials} to the bench user before setting up Wi-Fi.`);
+    }
+    let apKey, clientKey;
+    try {
+        ({ bench_ap_passphrase: apKey, dut_ap_passphrase: clientKey } =
+            JSON.parse(fs.readFileSync(credentialsPath, 'utf8')));
+    } catch {
+        throw new Error(`Invalid Wi-Fi credentials file: ${wifiCredentials}`);
+    }
+    const listeners = profile.test_service.https_listeners;
+    const receiver = listeners.isolated_receiver;
+    const hotspotCidr = uplink.bench_ap_ipv4 || `${listeners.bind_ipv4.alternate}/24`;
+    const stationIp = peer.station_ipv4 ? ['manual', 'ipv4.addresses', peer.station_ipv4, 'ipv4.gateway', peer.dns_and_gateway_ipv4]
+        : ['auto'];
+    const dhcpRange = uplink.dhcp_range ? ['ipv4.shared-dhcp-range', uplink.dhcp_range] : [];
+    const channel = uplink.channel ? ['802-11-wireless.channel', String(uplink.channel)] : [];
+    const roles = [
+        { interface: uplink.bench_ap_interface, name: `edge-qa-uplink-${uplink.bench_ap_interface}`, ssid: uplink.ssid, key: apKey, mode: 'ap',
+          ip: ['ipv4.method', 'shared', 'ipv4.addresses', hotspotCidr, ...dhcpRange,
+              '802-11-wireless.band', 'bg', ...channel, 'wifi-sec.proto', 'rsn', 'wifi-sec.pairwise', 'ccmp',
+              'wifi-sec.group', 'ccmp', 'wifi-sec.pmf', '1'] },
+        { interface: peer.wifi_interface, name: `edge-qa-client-${peer.wifi_interface}`, ssid: peer.ssid, key: clientKey, mode: 'infrastructure',
+          ip: ['ipv4.method', ...stationIp, 'ipv4.route-metric', '30000', 'ipv4.ignore-auto-dns', 'yes',
+              '802-11-wireless.bssid', peer.expected_dut_ap_bssid] },
+    ];
+    if (roles[0].interface === roles[1].interface) throw new Error('Choose a different USB adapter for each Wi-Fi role.');
+    if (qaContainers(host).some(id => hasActiveDutTests(host, id))) {
+        throw new Error('A DUT test is running. Let it finish before changing the bench Wi-Fi links.');
+    }
+    const approvedUsbPaths = approved.map(device => io.real(`${usbRoot}/${device.slot}`)).filter(Boolean);
+    for (const role of roles) {
+        const radio = /^[a-zA-Z0-9_.-]+$/.test(role.interface || '')
+            ? io.real(`/sys/class/net/${role.interface}/device`) : '';
+        if (!approvedUsbPaths.some(usb => radio.startsWith(`${usb}/`))) {
+            throw new Error(`The selected ${role.mode} interface ${role.interface} is not an approved USB adapter.`);
+        }
+        if (typeof role.key !== 'string' || /[\r\n\0]/.test(role.key) ||
+            !(/^[0-9a-f]{64}$/i.test(role.key) || (role.key.length >= 8 && role.key.length <= 63))) {
+            throw new Error(`A valid WPA2 passphrase for ${role.name} is required in ${wifiCredentials}.`);
+        }
+        const active = host.exec(['nmcli', '-g', 'GENERAL.CONNECTION', 'device', 'show', role.interface]);
+        if (active && active !== '--' && active !== role.name) {
+            throw new Error(`The USB interface ${role.interface} is already in use by ${active}.`);
+        }
+        role.active = !reconnect && active === role.name &&
+            host.exec(['nmcli', '-g', '802-11-wireless.ssid', 'connection', 'show', 'id', role.name]) === role.ssid;
+    }
+    if (receiver) {
+        const ethernet = receiver.ethernet_interface;
+        const link = /^[a-zA-Z0-9_.-]+$/.test(ethernet || '') ? io.real(`/sys/class/net/${ethernet}/device`) : '';
+        if (!link || roles.some(role => role.interface === ethernet) ||
+            !approvedUsbPaths.some(usb => link.startsWith(`${usb}/`))) {
+            throw new Error('The receiver needs its own approved USB Ethernet interface.');
+        }
+        if (!uplink.bench_ap_ipv4?.includes('/') || !uplink.dhcp_range || !listeners.bind_ipv4.alternate) {
+            throw new Error('Configure the hotspot address, DHCP range and alternate receiver address for the isolated bench.');
+        }
+    }
+    const profiles = host.exec(['nmcli', '-t', '--escape', 'no', '-f', 'NAME', 'connection', 'show']).split('\n');
+    const created = [];
+    try {
+        for (const role of roles) {
+            if (role.active) continue;
+            if (profiles.includes(role.name)) {
+                if (host.exec(['nmcli', '-g', 'connection.interface-name', 'connection', 'show', 'id', role.name]) !== role.interface) {
+                    throw new Error(`NetworkManager profile ${role.name} belongs to another interface.`);
+                }
+                host.exec(['nmcli', 'connection', 'delete', 'id', role.name]);
+            }
+            addBenchWifiProfile(host, role);
+            created.push(role.name);
+            host.exec(['nmcli', '--wait', '35', 'connection', 'up', 'id', role.name, 'ifname', role.interface]);
+        }
+    } catch (failure) {
+        for (const name of created.reverse()) {
+            try {
+                host.exec(['nmcli', 'connection', 'delete', 'id', name]);
+            } catch (error) {
+                console.error(`Could not remove bench Wi-Fi profile ${name}: ${error.message}`);
+            }
+        }
+        throw failure;
+    }
+    if (receiver) configureBenchReceivers(host, receiver, uplink, listeners.bind_ipv4.alternate);
+    console.log(`Bench Wi-Fi ready. Upstream AP: ${roles[0].interface}. DUT AP client: ${roles[1].interface}.`);
+}
+
 function setupContainer(host, devices) {
     const filename = path.join(checkout, localConfig);
     const previous = fs.existsSync(filename) ? fs.readFileSync(filename, 'utf8') : null;
@@ -299,8 +483,7 @@ function setupContainer(host, devices) {
     const login = loginMount();
     if (login) qa.volumes = [login];
     const generated = JSON.stringify({ services: { qa } }, null, 2) + '\n';
-    const ids = host.docker(['ps', '-aq', '--filter', `label=devcontainer.local_folder=${host.root}`,
-        '--filter', 'label=com.docker.compose.service=qa']).split('\n').filter(Boolean);
+    const ids = qaContainers(host, true);
     if (ids.length > 1) throw new Error('More than one QA container is registered for this checkout.');
     const active = ids[0] ? JSON.parse(host.docker(['inspect', ids[0]]))[0] : null;
     const sameDevices = active && JSON.stringify((active.HostConfig.Devices || []).map(device => ({
@@ -317,8 +500,7 @@ function setupContainer(host, devices) {
     const composeFiles = ['.devcontainer/compose.yaml', localConfig];
     const args = ['compose', ...composeFiles.flatMap(file => ['-f', file])];
     if (recreate) {
-        if (active.State.Running && /python\S*\s+-m\s+(pytest|scripts\.(run_dut_tests|journey_report))\b/
-            .test(host.docker(['top', active.Id, '-eo', 'pid,args']))) {
+        if (active.State.Running && hasActiveDutTests(host, active.Id)) {
             throw new Error('A DUT test is running. Let it finish before changing the bench mappings.');
         }
         const project = labels['com.docker.compose.project'];
@@ -349,14 +531,28 @@ async function main() {
     if (process.platform !== 'win32' && (fs.existsSync('/.dockerenv') || fs.existsSync('/run/.containerenv'))) {
         throw new Error('Run make devcontainer from the host terminal.');
     }
-    const cli = codeCli();
     const host = linuxHost();
     const io = linuxIO(host);
+    if (process.argv.includes('--configure-bench-wifi')) {
+        const ids = qaContainers(host);
+        if (ids.length !== 1) throw new Error('Open the existing QA devcontainer with the approved USB devices first.');
+        const running = JSON.parse(host.docker(['inspect', ids[0]]))[0];
+        const allowed = new Set((running.HostConfig.Devices || []).map(device => device.PathOnHost));
+        configureBenchWifi(host, io, linuxDevices(io).filter(device => allowed.has(device.usb)), { reconnect: true });
+        return;
+    }
+    const cli = codeCli();
     const approved = await confirmDevices(host.distro ? windowsDevices() : linuxDevices(io));
     const attached = [];
     try {
         if (host.distro) attachWindows(approved, host.distro, attached);
-        setupContainer(host, deviceSettings(await resolveDevices(io, approved, host.distro), io));
+        const devices = await resolveDevices(io, approved, host.distro);
+        setupContainer(host, deviceSettings(devices, io));
+        try {
+            configureBenchWifi(host, io, devices);
+        } catch (error) {
+            console.error(`Bench Wi-Fi setup could not finish: ${error.message}`);
+        }
     } catch (error) {
         for (const slot of attached.reverse()) {
             try {

@@ -6,20 +6,20 @@ from scripts.harness.bench import attach_observation, journey_story, step
 from scripts.harness.preflight import observe_hotspot
 
 
-@pytest.mark.requires_hotspot
 @pytest.mark.usefixtures("bench_dns_endpoints", "confirmed_dns_record")
 @journey_story(__file__)
 @allure.title("Sign in to the commissioned router and trace a request to the published service [{param_id}]")
 @pytest.mark.parametrize("bench_scope", ["management", "physical"], indirect=True)
 def test_commissioned_service_path(router, webui, client, receiver):
+    check_hotspot = not router.config.get("management_only")
     if not router.physical:
-        allure.dynamic.title("Sign in to the commissioned router and check the hotspot and HTTPS listeners [management]")
+        allure.dynamic.title("Sign in to the commissioned router and check the management service path")
     hostname = router.dns_name
     primary = router.endpoint_addresses["A"]
 
     with step(
         "1. Identify the router and its management and wireless links",
-        expected="The signed-in router matches the commissioned release and the hotspot sees its wireless WAN station.",
+        expected="The router matches the commissioned release and the required management and wireless links are reachable.",
     ):
         webui.overview.open()
         webui.observer.capture_full_page("1.1", "Management overview after sign-in")
@@ -38,18 +38,26 @@ def test_commissioned_service_path(router, webui, client, receiver):
         webui.overview.open()
         webui.observer.capture_full_page("1.3", "Overview with the current interface addresses")
         interfaces = router.observer.read_interfaces()
-        for link in ("ap", router.config["management_link"], "client"):
-            assert interfaces[link]["connected"], f"{link} is disconnected"
-            assert interfaces[link]["address"], f"{link} has no address"
-        assert interfaces[router.config["management_link"]]["address"] == router.management.ip
-        hotspot = observe_hotspot(router.config["hotspot_interface"], interfaces["client"]["address"])
-        attach_observation("Wireless WAN station and host neighbor observations", hotspot)
-        assert hotspot["gateway"] is None
-        assert set(hotspot["neighbor_macs"]).intersection(hotspot["station_macs"]), "WAN neighbor absent from hotspot"
+        link = interfaces[router.config["management_link"]]
+        assert link["connected"]
+        assert link["address"] == router.management.ip
+        if check_hotspot:
+            for interface in ("ap", "client"):
+                assert interfaces[interface]["connected"], f"{interface} is disconnected"
+                assert interfaces[interface]["address"], f"{interface} has no address"
+            hotspot = observe_hotspot(router.config["hotspot_interface"], interfaces["client"]["address"])
+            attach_observation("Wireless WAN station and host neighbor observations", hotspot)
+            if expected_ssid := router.config.get("hotspot_ssid"):
+                actual_ssid = router.observer.read_settings()["CLIENT_SSID"]
+                attach_observation("Configured wireless uplink SSID", {"expected": expected_ssid, "actual": actual_ssid})
+                assert actual_ssid == expected_ssid
+                assert hotspot["ssid"] == expected_ssid
+            assert hotspot["gateway"] is None
+            assert set(hotspot["neighbor_macs"]).intersection(hotspot["station_macs"]), "WAN neighbor absent from hotspot"
 
     with step(
         "2. Read the published service address and check the controlled HTTPS destinations",
-        expected="Both destinations echo their own request. The router publishes the primary address for the client.",
+        expected="Each selected listener echoes its request. The router publishes the primary address for the client.",
     ):
         webui.observer.capture_full_page("2.1", "Connected router before opening DNS")
         webui.dns.open()
@@ -62,8 +70,7 @@ def test_commissioned_service_path(router, webui, client, receiver):
         expect(webui.dns.get_published_address_cell(hostname)).to_have_text(primary)
         assert router.observer.read_dns_address(hostname) == primary
         attach_observation("Host HTTPS listener checks", router.endpoints.self_checks)
-        for label in ("A", "B"):
-            check = router.endpoints.self_checks[label]
+        for label, check in router.endpoints.self_checks.items():
             assert check.get("bind_error") is None, f"Could not bind endpoint {label}"
             assert check["exit_code"] == 0, f"HTTPS self-check failed for {label}"
             assert check["response"]["label"] == label
@@ -77,6 +84,8 @@ def test_commissioned_service_path(router, webui, client, receiver):
             assert peer["dns"] == interfaces["ap"]["address"]
             assert request.get("transport_error") is None
             assert request.get("bssid") == peer["bssid"].lower()
+            if "ssid" in peer:
+                assert request.get("ssid") == peer["ssid"]
             assert request.get("dns_interface") == peer["interface"]
             assert request.get("https_interface") == peer["interface"]
             assert request.get("gateway") == peer["dns"]

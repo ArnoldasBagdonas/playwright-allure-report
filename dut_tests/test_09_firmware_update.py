@@ -26,6 +26,11 @@ def test_firmware_update_trial(firmware_update, webui, decision):
         assert trial["active_bank"] == update.target_bank
         assert trial["version"] == update.target.version
         assert trial["confirm_remaining"] > 0
+        if update.target.expected_linux_release:
+            webui.diagnostics.open()
+            observed = webui.diagnostics.read_linux_kernel().strip()
+            attach_observation("Trial Linux kernel", {"expected": update.target.expected_linux_release, "observed": observed})
+            assert observed == update.target.expected_linux_release
 
     with step(
         "2. Decide the firmware trial and verify the running release",

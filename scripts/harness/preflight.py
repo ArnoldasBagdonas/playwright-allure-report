@@ -15,5 +15,8 @@ def observe_hotspot(interface, address):
     neighbors = json.loads(subprocess.check_output(["ip", "-j", "neighbor", "show", "to", address,
                                                     "dev", route["dev"]]))
     stations = subprocess.run(["iw", "dev", interface, "station", "dump"], capture_output=True, text=True)
-    return {"gateway": route.get("gateway"), "neighbor_macs": [n["lladdr"].lower() for n in neighbors if "lladdr" in n],
+    shown = subprocess.check_output(["iw", "dev", interface, "info"], text=True, timeout=5)
+    ssid = re.search(r"^[ \t]*ssid (.*)$", shown, re.M)
+    return {"gateway": route.get("gateway"), "ssid": ssid[1] if ssid else None,
+            "neighbor_macs": [n["lladdr"].lower() for n in neighbors if "lladdr" in n],
             "station_macs": [m.lower() for m in re.findall(r"^Station ([a-f0-9:]+) ", stations.stdout, re.M | re.I)]}

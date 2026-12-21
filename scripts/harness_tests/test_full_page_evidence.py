@@ -3,6 +3,7 @@ from types import SimpleNamespace
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+from scripts.export_report_png import HEIGHT, WIDTH, ScreenshotSequence
 from scripts.harness.browser import launch_chromium
 from scripts.harness.bench import RunEvidence
 from scripts.harness.capture import BrowserEvidence
@@ -61,3 +62,32 @@ def test_full_page_detects_a_sidebar_regression_outside_the_dns_controls(tmp_pat
         with Image.open(changed.difference) as difference:
             assert difference.getpixel((599, 70)) == (255, 0, 100)
         browser.close()
+
+
+def test_appendix_captures_cards_without_trailing_blank_pages(tmp_path, request):
+    with sync_playwright() as playwright:
+        browser = launch_chromium(playwright.chromium, headless=True,
+                                  executable_path=request.config.getoption("--chromium-executable"))
+        page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
+        page.set_content("""<style>
+            body { margin: 0; overflow: hidden; }
+            .app__content { margin-left: 180px; }
+            .widgets-grid { min-height: 4000px; }
+            .widget { height: 1000px; }
+        </style>
+        <main class="app__content"><div class="widgets-grid">
+            <section class="widget" style="background: red"></section>
+            <section class="widget" style="background: blue"></section>
+        </div></main>""")
+        page.add_style_tag(content=".appendix-mask { position: fixed; right: 0; background: white; }")
+        appendix = ScreenshotSequence(page, tmp_path / "index.html", tmp_path)
+
+        appendix.capture(page.locator(".widgets-grid"), extent=".widget")
+        browser.close()
+
+    assert sorted(p.name for p in tmp_path.glob("*.png")) == ["000.png", "001.png"]
+    with Image.open(tmp_path / "000.png") as first, Image.open(tmp_path / "001.png") as second:
+        assert first.size == second.size == (WIDTH, HEIGHT)
+        assert first.getpixel((200, 200)) == (255, 0, 0)
+        assert first.getpixel((200, 1100)) == (255, 255, 255)
+        assert second.getpixel((200, 200)) == (0, 0, 255)

@@ -12,32 +12,58 @@ def output(*args):
     return subprocess.check_output(args, text=True, timeout=5)
 
 
-def route_to(address):
-    return json.loads(output("ip", "-j", "route", "get", address))[0]
+def route_to(address, interface=None):
+    command = ["ip", "-j", "route", "get", address]
+    if interface:
+        command.extend(["oif", interface])
+    return json.loads(output(*command))[0]
+
+
+def connect(address, port, source, interface=None):
+    if not interface:
+        return socket.create_connection((address, port), 4, source_address=(source, 0))
+    raw = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        raw.settimeout(4)
+        raw.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE, interface.encode() + b"\0")
+        raw.bind((source, 0))
+        raw.connect((address, port))
+    except BaseException:
+        raw.close()
+        raise
+    return raw
 
 
 def probe(spec):
     interface = spec["interface"]
-    association = re.search(r"Connected to ([0-9a-f:]+)", output("iw", "dev", interface, "link"), re.I)
-    observed = {"bssid": association[1].lower() if association else None}
+    link = output("iw", "dev", interface, "link")
+    association = re.search(r"Connected to ([0-9a-f:]+)", link, re.I)
+    ssid = re.search(r"^[ \t]*SSID: (.*)$", link, re.M)
+    observed = {"bssid": association[1].lower() if association else None, "ssid": ssid[1] if ssid else None}
     # Avoid sending a probe outside the designated network. Return the actual field
     # at each boundary, so pytest can identify exactly which hop was different.
     if observed["bssid"] != spec["bssid"].lower():
         return observed
-    observed["dns_interface"] = route_to(spec["dns"]).get("dev")
+    if spec.get("ssid") and observed["ssid"] != spec["ssid"]:
+        return observed
+    bound_interface = interface if spec.get("bind_to_interface") else None
+    dns_route = route_to(spec["dns"])
+    observed["dns_interface"] = dns_route.get("dev")
     if observed["dns_interface"] != interface:
         return observed
-    observed["answers"] = output("dig", "+time=2", "+tries=1", "+short",
-                                 "@" + spec["dns"], spec["name"], "A").splitlines()
+    dns_command = ["dig", "+time=2", "+tries=1", "+short"]
+    if bound_interface:
+        dns_command.extend(["-b", dns_route["prefsrc"]])
+    observed["answers"] = output(*dns_command, "@" + spec["dns"], spec["name"], "A").splitlines()
     if len(observed["answers"]) != 1 or observed["answers"][0] not in spec["addresses"]:
         return observed
     address = observed["answers"][0]
-    route = route_to(address)
+    route = route_to(address, bound_interface)
     observed.update(https_interface=route.get("dev"), gateway=route.get("gateway"), dns_answer=address)
     if observed["https_interface"] != interface or observed["gateway"] != spec["dns"]:
         return observed
     context = ssl.create_default_context(cadata=spec["ca"])
-    with socket.create_connection((address, spec["port"]), 4, source_address=(route["prefsrc"], 0)) as raw:
+    with connect(address, spec["port"], route["prefsrc"], bound_interface) as raw:
         with context.wrap_socket(raw, server_hostname=spec["name"]) as tls:
             tls.sendall(f"GET /probe/{spec['nonce']} HTTP/1.0\r\nHost: {spec['name']}\r\n\r\n".encode())
             response = http.client.HTTPResponse(tls)

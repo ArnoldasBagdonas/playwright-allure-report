@@ -7,7 +7,7 @@ Start on the commissioned release A. Supply the device-specific A and B update p
 ## Test body
 
 1. Upload release B and reconnect to its firmware trial.
-   **Expected.** The inactive bank boots the approved update and requests an administrator decision.
+   **Expected.** The inactive bank boots the approved update and requests an administrator decision. If the manifest specifies a target kernel, Diagnostics shows that release.
 2. Decide the firmware trial and verify the running release.
    **Expected.** Rollback returns to release A, or confirmation keeps release B idle on the new bank.
 

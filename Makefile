@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := report
-.PHONY: devcontainer viewer report report-headless test-harness recover-bench
+.PHONY: devcontainer viewer report report-headless report-png test-harness recover-bench
 
 ifeq ($(OS),Windows_NT)
 devcontainer: SHELL := cmd.exe
@@ -37,6 +37,9 @@ report-headless: private override export ROUTER_BROWSER := headless
 
 report report-headless:
 	@python -m scripts.run_dut_tests
+
+report-png:
+	@python -m scripts.export_report_png
 
 test-harness:
 	@ROUTER_BROWSER=headless python -m pytest -v scripts/harness_tests --output-dir results/harness

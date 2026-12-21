@@ -67,7 +67,7 @@ def bench_profile(request):
     profile = Path(request.config.getoption("--bench")).resolve()
     if not profile.is_file():
         pytest.skip("Bench unavailable — local profile missing")
-    return profile, read_bench_profile(profile)
+    return profile, read_bench_profile(profile, resolve_receivers=True)
 
 
 @pytest.fixture
@@ -75,11 +75,10 @@ def bench_profile(request):
 def router(request, bench_scope, bench_profile):
     allure.dynamic.parameter("Evidence scope", bench_scope)
     profile, config = bench_profile
-    if config.get("management_only", False):
-        if request.node.get_closest_marker("requires_hotspot"):
-            pytest.skip("Bench unavailable — no test Wi-Fi access point configured")
-        if bench_scope == "physical":
-            pytest.skip("Bench unavailable — physical test equipment is not configured")
+    if config.get("management_only") and bench_scope == "physical":
+        if config.get("peer", {}).get("bind_to_interface"):
+            pytest.skip("Bench unavailable — the local AP and client links are not commissioned. Check the host launcher and .bench/wifi-credentials.json")
+        pytest.skip("Bench unavailable — physical test equipment is not configured")
     rig_path = profile.parent / config.get("journey_profile", "journeys.local.json")
     rig = json.loads(rig_path.read_text()) if rig_path.is_file() else {}
     evidence = RunEvidence(request.config.edge_run / "events.jsonl", bench_scope)
@@ -137,7 +136,14 @@ def router(request, bench_scope, bench_profile):
                 raise RuntimeError("The commissioned firmware must be idle")
             if firmware["active_bank"] != reference["active_bank"] or firmware["version"] != reference["firmware_version"]:
                 raise RuntimeError("Installed bank or version differs from the commissioned image")
-            hashes = active_image_fingerprints(config)
+            try:
+                hashes = active_image_fingerprints(config)
+            except (OSError, RuntimeError) as error:
+                pytest.exit(
+                    f"Bench verification stopped. {error}\n"
+                    "Check the DUT USB serial interface before starting another run.",
+                    returncode=pytest.ExitCode.USAGE_ERROR,
+                )
             expected = reference["partition_sha256"]
             request.config.edge_metadata["firmware"] = {
                 "version": firmware["version"], "active_bank": firmware["active_bank"], "partition_sha256": hashes,
@@ -180,8 +186,20 @@ def equipment(router, name, description, *commands):
 def prepare_traffic(router, receiver_name, *, require_both_wans=False):
     if not router.physical:
         return
-    spec = equipment(router, receiver_name, "wired client and routed receiver" if receiver_name == "wired_receiver"
-                     else "AP client and routed receiver")
+    peer = router.config.get("peer", {})
+    if (receiver_name == "ap_receiver" and not require_both_wans and receiver_name not in router.rig
+            and peer.get("bind_to_interface")):
+        directory = Path(router.stack.enter_context(tempfile.TemporaryDirectory()))
+        endpoint = router.receiver.start_local_readings(router.config, directory, router.stack)
+        spec = dict(peer, **endpoint, gateway=peer["dns"])
+    else:
+        if require_both_wans:
+            description = "one receiver address routed through both WAN links"
+        elif receiver_name == "wired_receiver":
+            description = "wired client and routed receiver"
+        else:
+            description = "AP client and routed receiver"
+        spec = equipment(router, receiver_name, description)
     if receiver_name == "ap_receiver" and not spec.get("bssid"):
         raise ValueError("An AP client receiver profile requires the expected BSSID")
     if require_both_wans:
@@ -194,13 +212,13 @@ def prepare_traffic(router, receiver_name, *, require_both_wans=False):
     router.stack.callback(router.traffic.close)
 
 
-def prepare_dns_endpoints(router):
+def prepare_dns_endpoints(router, *, labels=("A", "B")):
     if router.physical and not router.config.get("peer"):
         pytest.skip("Bench unavailable — physical access-point client")
     if router.physical and router.config["peer"]["dns"] != router.observer.read_interfaces()["ap"]["address"]:
         raise ValueError("The physical DNS client must use the router AP as its resolver")
     temp = Path(router.stack.enter_context(tempfile.TemporaryDirectory()))
-    router.endpoints = router.receiver.start_dns_listeners(router.config, temp, router.stack)
+    router.endpoints = router.receiver.start_dns_listeners(router.config, temp, router.stack, labels=labels)
     if router.physical and any(v.get("exit_code") != 0 for v in router.endpoints.self_checks.values()):
         pytest.skip("Bench unavailable — both controlled HTTPS endpoints must be reachable")
 
@@ -245,9 +263,10 @@ def dns_endpoints(router):
 
 
 @pytest.fixture
-@allure.title("Start both HTTPS listeners for the bench preflight")
+@allure.title("Start the HTTPS listeners for the bench preflight")
 def bench_dns_endpoints(router):
-    prepare_dns_endpoints(router)
+    labels = ("A",) if router.config.get("management_only") else ("A", "B")
+    prepare_dns_endpoints(router, labels=labels)
 
 
 def require_ethernet_preference(router):
@@ -309,6 +328,8 @@ def firmware_releases(bench_profile):
 @allure.title("Restore the commissioned firmware after an update trial")
 def firmware_update(firmware_releases, router):
     starting, target = firmware_releases
+    # The firmware status check observes the upload without parallel settings polls.
+    router.observer.close()
     update = FirmwareUpdate(router, starting, target)
     update.check_device()
     attach_observation("Firmware packages", {
@@ -360,7 +381,10 @@ def factory_release(router):
 @pytest.fixture
 @allure.title("Isolate the Ethernet LAN and prepare its DHCP client")
 def isolated_lan(router):
-    spec = equipment(router, "wired_lan", "isolated Ethernet LAN, DHCP client and independent recovery path",
+    description = "isolated Ethernet LAN, DHCP client and independent recovery path"
+    if router.config.get("direct_ethernet"):
+        description = "DHCP client control and independent recovery path for the direct Ethernet cable"
+    spec = equipment(router, "wired_lan", description,
                      "isolate", "restore", "renew", "lease", "management", "lan_address", "netmask",
                      "pool_start", "pool_end", "dns")
     prepare_traffic(router, "wired_receiver")

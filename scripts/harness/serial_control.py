@@ -1,5 +1,6 @@
 """Independent USB reset, directly or through a single-device Linux container."""
 import argparse
+from contextlib import contextmanager
 import os
 import json
 import re
@@ -7,6 +8,7 @@ import termios
 import subprocess
 import time
 from pathlib import Path
+from uuid import uuid4
 
 import serial
 
@@ -19,60 +21,74 @@ class Console(serial.Serial):
         super()._update_dtr_state()
 
 
-def reset(port):
-    connection = Console(port=None, baudrate=115200, timeout=0.1, exclusive=True)
-    connection.dtr = False
-    connection.rts = False
+@contextmanager
+def open_console(port):
+    connection = Console(port=None, baudrate=115200, timeout=0.25, write_timeout=2, exclusive=True)
+    connection.rts = connection.dtr = False
     connection.port = port
     with connection:
+        # Keep close() from changing the USB modem lines after a read or reset.
+        attributes = termios.tcgetattr(connection.fileno())
+        attributes[2] &= ~termios.HUPCL
+        termios.tcsetattr(connection.fileno(), termios.TCSANOW, attributes)
+        yield connection
+
+
+def reset(port):
+    with open_console(port) as connection:
         connection.rts = True
         time.sleep(0.1)
         connection.rts = False
 
 
 def read_partition_fingerprints(port):
-    """Read active Linux image partitions through the bench's serial console."""
-    connection = Console(port=None, baudrate=115200, timeout=0.25, write_timeout=2, exclusive=True)
-    connection.rts = connection.dtr = False
-    connection.port = port
-    with connection:
-        attributes = termios.tcgetattr(connection.fileno())
-        attributes[2] &= ~termios.HUPCL
-        termios.tcsetattr(connection.fileno(), termios.TCSANOW, attributes)
+    """Read both active Linux image partitions through the bench console."""
+    with open_console(port) as connection:
         prompt = b""
         logged_in = False
         next_enter = 0
         deadline = time.monotonic() + 35
         while time.monotonic() < deadline:
             if time.monotonic() >= next_enter:
-                connection.write(b"\r\n")
+                # A single CR matches getty without submitting a second, empty login.
+                connection.write(b"\r")
                 next_enter = time.monotonic() + 4
-            prompt += connection.read(4096).replace(b"\r", b"")
+            prompt = (prompt + connection.read(4096)).replace(b"\r", b"")[-8192:]
             if re.search(rb"(?:^|\n)[^\n]*#\s*$", prompt):
                 break
-            if b"login:" in prompt:
-                connection.write(b"root\n")
+            if re.search(rb"(?:^|\n)[^\n]*login:\s*$", prompt):
+                connection.write(b"root\r")
                 prompt = b""
                 logged_in = True
+                next_enter = time.monotonic() + 4
         else:
-            raise TimeoutError("Serial diagnostic shell unavailable")
+            raise TimeoutError(f"USB serial console on {port} did not present a Linux prompt")
+
+        tag = uuid4().hex[:12].encode()
+        # A fresh completion token rejects stray results and the echo of the command itself.
+        command = (
+            b'for p in /sys/class/mtd/mtd*; do n=$(cat "$p/name"); '
+            b'case "$n" in linux|rootfs) d=/dev/$(basename "$p"); '
+            b'sha256sum "$d" | while read h rest; do echo QA_PART "$n" "$h"; done;; esac; done; '
+            b"printf '\\n%s%s\\n' QA_DONE_ " + tag + b"\r"
+        )
+        end = b"\nQA_DONE_" + tag + b"\n"
+        transcript = b""
+        deadline = time.monotonic() + 100
+        connection.write(command)
         try:
-            # Hash only the active read-only kernel and root filesystem. Print no configuration.
-            connection.write(b'for p in /sys/class/mtd/mtd*; do n=$(cat "$p/name"); '
-                             b'case "$n" in linux|rootfs) d=/dev/$(basename "$p"); '
-                             b'echo QA_PART "$n" $(sha256sum "$d" | cut -d" " -f1);; esac; done\n'
-                             b'echo QA_PARTS_DONE\n')
-            transcript = b""
-            deadline = time.monotonic() + 100
             while time.monotonic() < deadline:
                 transcript += connection.read(4096).replace(b"\r", b"")
-                if re.search(rb"^QA_PARTS_DONE$", transcript, re.M):
-                    return dict(re.findall(r"^QA_PART (linux|rootfs) ([a-f0-9]{64})$",
-                                           transcript.decode(errors="replace"), re.M))
-            raise TimeoutError("USB partition readback did not finish")
+                if end in transcript:
+                    hashes = dict(re.findall(rb"^QA_PART (linux|rootfs) ([a-f0-9]{64})$", transcript, re.M))
+                    if set(hashes) != {b"linux", b"rootfs"}:
+                        raise RuntimeError(f"USB serial console on {port} did not report both active partition hashes")
+                    return {name.decode(): digest.decode() for name, digest in hashes.items()}
+            connection.write(b"\x03")
+            raise TimeoutError(f"USB partition readback on {port} timed out before both hashes were verified")
         finally:
             if logged_in:
-                connection.write(b"exit\n")
+                connection.write(b"exit\r")
 
 
 def _usb_action(config, action):

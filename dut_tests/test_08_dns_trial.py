@@ -101,7 +101,7 @@ def test_discard_then_revert_a_dns_destination(router, webui, client, receiver):
         assert webui.dns.read_published_address(hostname) == alternative
         assert router.observer.read_dns_address(hostname) == alternative
         if router.physical:
-            request = client.send_dns_service_request()
+            request = client.send_dns_service_request(after_reboot=True)
             peer = router.config["peer"]
             assert request.get("transport_error") is None
             assert request.get("bssid") == peer["bssid"].lower()
@@ -146,7 +146,7 @@ def test_discard_then_revert_a_dns_destination(router, webui, client, receiver):
         assert webui.dns.read_published_address(hostname) == primary
         assert router.observer.read_dns_address(hostname) == primary
         if router.physical:
-            request = client.send_dns_service_request()
+            request = client.send_dns_service_request(after_reboot=True)
             peer = router.config["peer"]
             assert request.get("transport_error") is None
             assert request.get("bssid") == peer["bssid"].lower()
