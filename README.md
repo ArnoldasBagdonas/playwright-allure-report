@@ -164,12 +164,6 @@ The firmware journeys exercise explicit rollback and confirmation through the ro
 3. **Open the results.** In the Dev Container Explorer, right-click `results/latest/index.html` and choose **Open in Integrated Browser**. Enable `workbench.browser.enableRemoteProxy` and set `workbench.browser.dataStorage` to `default` for direct remote-file previews. If VS Code reports an untrusted folder, use **Workspaces: Manage Workspace Trust** in the Dev Container window, trust this project folder, and reopen the report. You can also use the host file link printed by Make. [VS Code integrated browser](https://code.visualstudio.com/docs/debugtest/integrated-browser#_open-remote-html-files)
 4. **Inspect a case.** Under **Suites → EDGE Router → User journeys**, select a case and expand **Execution → Test body**. Open a numbered screenshot such as **1.2** to view the browser page at that point. Skips report which requirement is missing.
 
-## Measured direct-cable run
-
-On 21 December 2026, the direct-cable bench ran both management and physical scopes. **13 of 17 cases passed, four were skipped, and none failed or errored.** The passes included physical preflight, all three physical DNS scenarios and both firmware trial decisions. The four skips are the cases in [Additional equipment](#additional-equipment).
-
-The saved run started at `20:05:30 UTC`. It recorded test revision `ee755aefe2c30c3143552c2b5db8fa1f81b28b4a` and commissioned firmware `a37878516b4b10817af707156b496c386f9fa3ba-dirty` on bank A. The local snapshot at `results/2026-12-21T20-05-30.949532Z/` contains the exact kernel and root filesystem hashes in `run.json` and the case-level outcomes and skip reasons in `junit.xml`.
-
 ## What the report looks like
 
 **Historical example.** This 16-case report shows five passes, two failures and nine skips. One failure demonstrates what happens when an administrator skips confirmation.
